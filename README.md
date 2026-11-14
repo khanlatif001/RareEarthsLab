@@ -7,9 +7,10 @@ electronic transition identification.**
 
 LuminescenceLab helps researchers inspect experimental emission spectra, detect
 peaks, and compare them with available reference energy levels for trivalent
-lanthanide ions. It combines peak detection, spectral conversion, candidate
-transition matching, plot customization, and downloadable results in a
-browser-based interface.
+lanthanide ions. It combines peak detection, spectral conversion, electronic
+transition matching, Judd–Ofelt parameters calculation, light yield
+calculation, plot customization, and downloadable results in a browser-based
+interface.
 
 > **Scientific note:** Matches are candidate assignments, not definitive
 > identifications. The included energy-level database is a partial, evolving
