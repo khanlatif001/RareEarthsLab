@@ -733,7 +733,10 @@ def render_apparent_xeol_yield(
     spectrum_identity,
 ):
     """Render reference-based relative and X-ray attenuation-corrected yield."""
-    with st.expander("Relative XEOL light yield (reference method)"):
+    with st.expander(
+        "Relative XEOL light yield (reference method)",
+        key="relative_xeol_section",
+    ):
         st.markdown(
             r"""
             \[
@@ -1207,7 +1210,10 @@ def render_absolute_xeol_yield(
     spectrum_identity,
 ):
     """Render and calculate XEOL yield when a full absolute calibration is supplied."""
-    with st.expander("Absolute XEOL light yield (photons/keV deposited)"):
+    with st.expander(
+        "Absolute XEOL light yield (photons/keV deposited)",
+        key="absolute_xeol_section",
+    ):
         st.warning(
             "The QEPro wavelength certificate calibrates wavelength only. "
             "Absolute yield also requires a separate complete-chain radiometric "
@@ -1962,6 +1968,68 @@ def main():
             font-size: 1rem;
         }
 
+        /* Featured analysis sections */
+        .st-key-cie_section [data-testid="stExpander"],
+        .st-key-relative_xeol_section [data-testid="stExpander"],
+        .st-key-absolute_xeol_section [data-testid="stExpander"] {
+            border-width: 2px;
+            border-radius: 1rem;
+            box-shadow: 0 12px 30px rgb(51 65 85 / 16%);
+            overflow: hidden;
+        }
+
+        .st-key-cie_section [data-testid="stExpander"] summary,
+        .st-key-relative_xeol_section [data-testid="stExpander"] summary,
+        .st-key-absolute_xeol_section [data-testid="stExpander"] summary {
+            min-height: 4.1rem;
+            padding: 0.85rem 1.15rem;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.012em;
+        }
+
+        .st-key-cie_section [data-testid="stExpander"] {
+            border-color: #62a7d8;
+            background: #edf7ff;
+        }
+
+        .st-key-cie_section [data-testid="stExpander"] summary {
+            color: #143a63;
+            background: linear-gradient(105deg, #dbeeff 0%, #beddf7 100%);
+        }
+
+        .st-key-cie_section [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+            background: linear-gradient(145deg, #f4faff 0%, #dfefff 100%);
+        }
+
+        .st-key-relative_xeol_section [data-testid="stExpander"] {
+            border-color: #43a58f;
+            background: #edfaf6;
+        }
+
+        .st-key-relative_xeol_section [data-testid="stExpander"] summary {
+            color: #155847;
+            background: linear-gradient(105deg, #dff7ef 0%, #b8eadc 100%);
+        }
+
+        .st-key-relative_xeol_section [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+            background: linear-gradient(145deg, #f5fffb 0%, #dff5ed 100%);
+        }
+
+        .st-key-absolute_xeol_section [data-testid="stExpander"] {
+            border-color: #b58a4a;
+            background: #fff8e9;
+        }
+
+        .st-key-absolute_xeol_section [data-testid="stExpander"] summary {
+            color: #654816;
+            background: linear-gradient(105deg, #fff1cf 0%, #f3d28d 100%);
+        }
+
+        .st-key-absolute_xeol_section [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+            background: linear-gradient(145deg, #fffdf5 0%, #fff0c9 100%);
+        }
+
         </style>
         """,
         unsafe_allow_html=True,
@@ -2206,7 +2274,11 @@ def main():
             file_name="spectrum_comparison.png",
             mime="image/png",
         )
-        with st.expander("CIE 1931 2° chromaticity coordinates", expanded=True):
+        with st.expander(
+            "CIE 1931 2° chromaticity coordinates",
+            expanded=True,
+            key="cie_section",
+        ):
             st.caption(
                 "Each scan is integrated independently against the CIE 1931 2° "
                 "standard-observer color-matching functions. Accurate color "
@@ -2560,7 +2632,11 @@ def main():
         st.error(f"Could not analyze the uploaded spectrum: {exc}")
         st.stop()
 
-    with st.expander("CIE 1931 2° chromaticity coordinates", expanded=True):
+    with st.expander(
+        "CIE 1931 2° chromaticity coordinates",
+        expanded=True,
+        key="cie_section",
+    ):
         st.caption(
             "Calculated by integrating the measured emission spectrum against "
             "the CIE 1931 2° standard-observer color-matching functions. "
