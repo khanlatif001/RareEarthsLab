@@ -741,8 +741,8 @@ def render_apparent_xeol_yield(
             r"""
             \[
             LY_a(s)=LY_{\mathrm{ref}}
-            \frac{\int I_s(\lambda)D(\lambda)\,d\lambda}
-                 {\int I_{\mathrm{ref}}(\lambda)D(\lambda)\,d\lambda}
+            \frac{\int I_s(\lambda)D(\lambda),d\lambda}
+                 {\int I_{\mathrm{ref}}(\lambda)D(\lambda),d\lambda}
             \]
             Upload the sample spectrum currently open in the app and a reference
             measured with comparable X-ray fluence, collection geometry, and
