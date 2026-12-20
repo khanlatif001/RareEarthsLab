@@ -1847,6 +1847,121 @@ def main():
             font-size: 0.92rem;
         }
 
+        /* Main analysis workspace */
+        [data-testid="stAppViewContainer"] {
+            background:
+                radial-gradient(circle at 92% 5%, rgb(45 212 191 / 12%), transparent 32rem),
+                radial-gradient(circle at 8% 35%, rgb(99 102 241 / 8%), transparent 28rem),
+                linear-gradient(135deg, #f8fbff 0%, #f1f8ff 48%, #f7fcfb 100%);
+        }
+
+        [data-testid="stHeader"] {
+            background: rgb(248 251 255 / 82%);
+            backdrop-filter: blur(8px);
+        }
+
+        [data-testid="stMainBlockContainer"] {
+            padding-top: 2.1rem;
+            padding-bottom: 3.5rem;
+        }
+
+        [data-testid="stMain"] h1 {
+            color: #17324d;
+            font-size: 2.55rem;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            text-shadow: 0 2px 18px rgb(15 118 110 / 10%);
+        }
+
+        [data-testid="stMain"] h2 {
+            color: #17324d;
+            font-size: 1.72rem;
+        }
+
+        [data-testid="stMain"] h3 {
+            color: #17324d;
+            font-size: 1.38rem;
+        }
+
+        [data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMain"] [data-testid="stCaptionContainer"],
+        [data-testid="stMain"] label,
+        [data-testid="stMain"] [data-testid="stWidgetLabel"] p {
+            font-size: 1.05rem;
+        }
+
+        [data-testid="stMain"] [data-testid="stExpander"] {
+            margin-bottom: 1rem;
+            border: 1px solid #bdd4dc;
+            border-radius: 0.85rem;
+            background: rgb(255 255 255 / 78%);
+            box-shadow: 0 8px 24px rgb(51 65 85 / 8%);
+            overflow: hidden;
+        }
+
+        [data-testid="stMain"] [data-testid="stExpander"] summary {
+            min-height: 3.35rem;
+            padding: 0.65rem 0.9rem;
+            background: linear-gradient(105deg, #ffffff 0%, #e8f7f4 100%);
+            color: #17324d;
+            font-size: 1.18rem;
+            font-weight: 750;
+        }
+
+        [data-testid="stMain"] [data-testid="stExpander"] details[open] summary {
+            border-bottom: 1px solid #bdd4dc;
+        }
+
+        [data-testid="stMain"] [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+            padding: 0.85rem 1rem 1.1rem;
+        }
+
+        [data-testid="stMain"] [data-testid="stDataFrame"],
+        [data-testid="stMain"] [data-testid="stTable"] {
+            border: 1px solid #b8ced8;
+            border-radius: 0.75rem;
+            background: #ffffff;
+            box-shadow: 0 7px 18px rgb(51 65 85 / 10%);
+            overflow: hidden;
+        }
+
+        [data-testid="stMain"] [data-testid="stDataFrame"] {
+            font-size: 1rem;
+        }
+
+        [data-testid="stMain"] [data-testid="stMetric"] {
+            padding: 0.85rem;
+            border: 1px solid #b9d8d4;
+            border-radius: 0.8rem;
+            background: linear-gradient(145deg, #ffffff 0%, #edfafa 100%);
+            box-shadow: 0 6px 16px rgb(15 118 110 / 10%);
+        }
+
+        [data-testid="stMain"] [data-testid="stMetricLabel"] {
+            font-size: 1.02rem;
+            font-weight: 650;
+        }
+
+        [data-testid="stMain"] [data-testid="stMetricValue"] {
+            font-size: 1.85rem;
+        }
+
+        [data-testid="stMain"] [data-testid="stImage"] {
+            padding: 0.55rem;
+            border: 1px solid #c6d7df;
+            border-radius: 0.85rem;
+            background: rgb(255 255 255 / 88%);
+            box-shadow: 0 10px 28px rgb(51 65 85 / 12%);
+        }
+
+        [data-testid="stMain"] [data-baseweb="input"] input,
+        [data-testid="stMain"] [data-baseweb="select"] > div,
+        [data-testid="stMain"] [data-testid="stNumberInput"] input,
+        [data-testid="stMain"] [data-testid="stTextInput"] input {
+            min-height: 2.45rem;
+            font-size: 1rem;
+        }
+
         </style>
         """,
         unsafe_allow_html=True,
