@@ -2489,13 +2489,6 @@ def main():
             )
             cie_table = pd.DataFrame(cie_rows)
             st.dataframe(cie_table, hide_index=True, use_container_width=True)
-            st.download_button(
-                "Download CIE coordinates (CSV)",
-                data=cie_table.to_csv(index=False).encode("utf-8"),
-                file_name="cie_1931_coordinates.csv",
-                mime="text/csv",
-                key=f"cie_coordinates_comparison_download_{controls_key}",
-            )
             if valid_cie_rows:
                 try:
                     chromaticity_image = _cie_color_function(
@@ -2505,14 +2498,41 @@ def main():
                     )
                 except (RuntimeError, ValueError) as exc:
                     st.error(f"Could not create the CIE diagram: {exc}")
-                else:
                     st.download_button(
+                        "Download CIE coordinates (CSV)",
+                        data=cie_table.to_csv(index=False).encode("utf-8"),
+                        file_name="cie_1931_coordinates.csv",
+                        mime="text/csv",
+                        use_container_width=True,
+                        key=f"cie_coordinates_comparison_download_{controls_key}",
+                    )
+                else:
+                    cie_downloads = st.columns(2)
+                    cie_downloads[0].download_button(
+                        "Download CIE coordinates (CSV)",
+                        data=cie_table.to_csv(index=False).encode("utf-8"),
+                        file_name="cie_1931_coordinates.csv",
+                        mime="text/csv",
+                        use_container_width=True,
+                        key=f"cie_coordinates_comparison_download_{controls_key}",
+                    )
+                    cie_downloads[1].download_button(
                         "Download CIE diagram (PNG)",
                         data=chromaticity_image,
                         file_name="cie_1931_chromaticity_diagram.png",
                         mime="image/png",
+                        use_container_width=True,
                         key=f"cie_diagram_comparison_download_{controls_key}",
                     )
+            else:
+                st.download_button(
+                    "Download CIE coordinates (CSV)",
+                    data=cie_table.to_csv(index=False).encode("utf-8"),
+                    file_name="cie_1931_coordinates.csv",
+                    mime="text/csv",
+                    use_container_width=True,
+                    key=f"cie_coordinates_comparison_download_{controls_key}",
+                )
         st.stop()
     uploaded_file = uploaded_files[0] if uploaded_files else None
 
@@ -2866,21 +2886,15 @@ def main():
                 f"{cie_coordinates['wavelength_min_nm']:.3f}–"
                 f"{cie_coordinates['wavelength_max_nm']:.3f} nm."
             )
-            st.download_button(
-                "Download CIE coordinates (CSV)",
-                data=pd.DataFrame(
-                    [
-                        {
-                            "No": 1,
-                            "Spectrum": Path(uploaded_file.name).name,
-                            **cie_coordinates,
-                        }
-                    ]
-                ).to_csv(index=False).encode("utf-8"),
-                file_name="cie_1931_coordinates.csv",
-                mime="text/csv",
-                key=f"cie_coordinates_download_{spectrum_identity}",
-            )
+            cie_csv = pd.DataFrame(
+                [
+                    {
+                        "No": 1,
+                        "Spectrum": Path(uploaded_file.name).name,
+                        **cie_coordinates,
+                    }
+                ]
+            ).to_csv(index=False).encode("utf-8")
             try:
                 chromaticity_image = _cie_color_function(
                     "create_cie_chromaticity_image"
@@ -2895,12 +2909,30 @@ def main():
                 )
             except (RuntimeError, ValueError) as exc:
                 st.error(f"Could not create the CIE diagram: {exc}")
-            else:
                 st.download_button(
+                    "Download CIE coordinates (CSV)",
+                    data=cie_csv,
+                    file_name="cie_1931_coordinates.csv",
+                    mime="text/csv",
+                    use_container_width=True,
+                    key=f"cie_coordinates_download_{spectrum_identity}",
+                )
+            else:
+                cie_downloads = st.columns(2)
+                cie_downloads[0].download_button(
+                    "Download CIE coordinates (CSV)",
+                    data=cie_csv,
+                    file_name="cie_1931_coordinates.csv",
+                    mime="text/csv",
+                    use_container_width=True,
+                    key=f"cie_coordinates_download_{spectrum_identity}",
+                )
+                cie_downloads[1].download_button(
                     "Download CIE diagram (PNG)",
                     data=chromaticity_image,
                     file_name="cie_1931_chromaticity_diagram.png",
                     mime="image/png",
+                    use_container_width=True,
                     key=f"cie_diagram_download_{spectrum_identity}",
                 )
 
