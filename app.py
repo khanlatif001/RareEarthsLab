@@ -2178,17 +2178,17 @@ def main():
         }
 
         .st-key-absolute_xeol_section [data-testid="stExpander"] {
-            border-color: #b58a4a;
-            background: #fff8e9;
+            border-color: #6366f1;
+            background: #eef2ff;
         }
 
         .st-key-absolute_xeol_section [data-testid="stExpander"] summary {
-            color: #654816;
-            background: linear-gradient(105deg, #fff1cf 0%, #f3d28d 100%);
+            color: #312e81;
+            background: linear-gradient(105deg, #e0e7ff 0%, #c7d2fe 100%);
         }
 
         .st-key-absolute_xeol_section [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
-            background: linear-gradient(145deg, #fffdf5 0%, #fff0c9 100%);
+            background: linear-gradient(145deg, #f8fafc 0%, #e0e7ff 100%);
         }
 
         </style>
