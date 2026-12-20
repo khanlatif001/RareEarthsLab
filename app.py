@@ -1838,6 +1838,23 @@ def main():
             line-height: 1.68;
         }
 
+        .upload-guidance-card {
+            margin: 0 0 1.15rem;
+            padding: 0.95rem 1.15rem;
+            border: 1px solid #93c5fd;
+            border-radius: 0.85rem;
+            background: linear-gradient(105deg, #eff6ff 0%, #e0f2fe 55%, #ecfeff 100%);
+            color: #1e3a5f;
+            box-shadow: 0 8px 20px rgb(37 99 235 / 12%);
+            font-size: 1.08rem;
+            font-weight: 750;
+            line-height: 1.5;
+        }
+
+        .upload-guidance-card strong {
+            color: #1d4ed8;
+        }
+
         .stButton > button:focus-visible,
         .stDownloadButton > button:focus-visible,
         [data-testid="stFileUploader"] button:focus-visible {
@@ -2817,7 +2834,13 @@ def main():
             )
         ]
     if uploaded_file is None:
-        st.info("Upload one or more TXT, CSV or DAT spectra using the sidebar.")
+        st.markdown(
+            '<div class="upload-guidance-card">'
+            '<strong>Get started:</strong> Upload one or more '
+            "<strong>TXT, CSV or DAT</strong> spectra using the sidebar."
+            "</div>",
+            unsafe_allow_html=True,
+        )
         st.markdown(
             '<section class="principal-guidance-card">'
             "<h4>Supported input</h4>"
