@@ -1705,6 +1705,23 @@ def main():
             color: #ffffff;
         }
 
+        .st-key-comparison_plot_download button {
+            background: linear-gradient(105deg, #6366f1 0%, #7c3aed 55%, #9333ea 100%);
+            border: 1px solid #6366f1;
+            border-radius: 0.65rem;
+            color: #ffffff;
+            font-size: 1.02rem;
+            font-weight: 750;
+            box-shadow: 0 8px 18px rgb(99 102 241 / 24%);
+        }
+
+        .st-key-comparison_plot_download button:hover {
+            background: linear-gradient(105deg, #4f46e5 0%, #6d28d9 55%, #7e22ce 100%);
+            border-color: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 10px 22px rgb(99 102 241 / 32%);
+        }
+
         .stButton > button:focus-visible,
         .stDownloadButton > button:focus-visible,
         [data-testid="stFileUploader"] button:focus-visible {
@@ -2479,6 +2496,7 @@ def main():
             file_name="spectrum_comparison.png",
             mime="image/png",
             use_container_width=True,
+            key="comparison_plot_download",
         )
         with st.expander(
             "CIE 1931 2° chromaticity coordinates",
