@@ -21,6 +21,7 @@ import pandas as pd
 from scipy.signal import find_peaks, peak_widths, savgol_filter
 import matplotlib.pyplot as plt
 import streamlit as st
+import plotly.graph_objects as go
 from Judd_Ofelt.omega_parameters import (
     Inputs as JuddOfeltInputs,
     calculate as calculate_judd_ofelt,
@@ -397,7 +398,8 @@ def plot_results(df, smoothed, peaks, matches, output_png, axis_label,
                  smoothed_signal_color="#ff5a1f", tick_label_fontsize=12,
                  show_peak_labels=True, x_axis_limits=None, show_title=True,
                  show_provisional_note=True, y_axis_limits=None,
-                 dark_background=True, show_intensity_background=False):
+                 dark_background=True, show_intensity_background=False,
+                 label_peak_ids=None):
     x = df["x"].to_numpy(float)
     y = df["intensity"].to_numpy(float)
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -445,6 +447,8 @@ def plot_results(df, smoothed, peaks, matches, output_png, axis_label,
                    edgecolors=foreground_color, label="Detected peaks")
         # Label each detected peak; top candidate shown only if a plausible match exists.
         for _, p in peaks.iterrows():
+            if label_peak_ids is not None and int(p["peak_id"]) not in label_peak_ids:
+                continue
             subset = matches[(matches["peak_id"] == p["peak_id"]) &
                              matches.get("status", pd.Series(dtype=str)).isin(
                                  ["CANDIDATE_MATCH"])]
@@ -2234,6 +2238,34 @@ def main():
                 distance_points=distance_points,
                 min_height=min_height,
             )
+            peak_selection_key = (
+                f"peak_selection_{spectrum_identity}_{smooth_window}_"
+                f"{applied_prominence:.8g}_{distance_points}_{min_height}"
+            )
+            label_selection_key = f"{peak_selection_key}_labels"
+            detected_peak_ids = (
+                {int(peak_id) for peak_id in peaks["peak_id"].tolist()}
+                if not peaks.empty else set()
+            )
+            st.session_state.setdefault(peak_selection_key, [])
+            st.session_state.setdefault(
+                label_selection_key, sorted(detected_peak_ids)
+            )
+            excluded_peak_ids = {
+                int(peak_id)
+                for peak_id in st.session_state[peak_selection_key]
+                if int(peak_id) in detected_peak_ids
+            }
+            label_peak_ids = {
+                int(peak_id)
+                for peak_id in st.session_state[label_selection_key]
+                if int(peak_id) in detected_peak_ids
+            }
+
+            peaks_all = peaks.copy()
+            peaks = peaks.loc[
+                ~peaks["peak_id"].astype(int).isin(excluded_peak_ids)
+            ].copy()
             matches, catalog = match_peaks(
                 peaks,
                 database,
@@ -2242,6 +2274,79 @@ def main():
                 tolerance_nm=tolerance_nm,
                 tolerance_cm1=tolerance_cm1,
             )
+
+            if not peaks.empty:
+                interactive_figure = go.Figure()
+                interactive_figure.add_trace(go.Scatter(
+                    x=df["x"].to_numpy(float),
+                    y=smoothed,
+                    mode="lines",
+                    name="Smoothed signal",
+                    line={"color": smoothed_signal_color, "width": spectrum_linewidth},
+                ))
+                interactive_figure.add_trace(go.Scatter(
+                    x=peaks["x_peak"].to_numpy(float),
+                    y=peaks["intensity_smoothed"].to_numpy(float),
+                    mode="markers",
+                    name="Detected peaks (click to deselect)",
+                    customdata=peaks["peak_id"].astype(int).tolist(),
+                    marker={"size": 10, "symbol": "circle-open"},
+                    hovertemplate="Peak %{customdata}<br>x=%{x:.6f}<br>intensity=%{y:.6f}<extra></extra>",
+                ))
+                interactive_figure.update_layout(
+                    height=450,
+                    template="plotly_white",
+                    xaxis_title=df.attrs.get("axis_label", axis_options[axis_label]),
+                    yaxis_title="Intensity (a.u.)",
+                    legend={"x": 0.01, "y": 0.99, "xanchor": "left", "yanchor": "top"},
+                    margin={"l": 55, "r": 20, "t": 35, "b": 55},
+                )
+                interactive_selection = st.plotly_chart(
+                    interactive_figure,
+                    key=f"{peak_selection_key}_plot",
+                    on_select="rerun",
+                    selection_mode="points",
+                )
+                selected_points = getattr(
+                    getattr(interactive_selection, "selection", None),
+                    "points",
+                    [],
+                )
+                if not selected_points:
+                    try:
+                        selected_points = interactive_selection["selection"]["points"]
+                    except (KeyError, TypeError):
+                        selected_points = []
+                for point in selected_points:
+                    try:
+                        peak_id = int(
+                            point.get("customdata")
+                            if isinstance(point, dict)
+                            else point.customdata
+                        )
+                    except (AttributeError, KeyError, TypeError, ValueError):
+                        point_index = (
+                            point.get("point_index")
+                            if isinstance(point, dict)
+                            else getattr(point, "point_index", None)
+                        )
+                        if point_index is None or int(point_index) >= len(peaks):
+                            continue
+                        peak_id = int(peaks.iloc[int(point_index)]["peak_id"])
+                    excluded_peak_ids.add(peak_id)
+                    st.session_state[peak_selection_key] = sorted(excluded_peak_ids)
+
+                peaks = peaks.loc[
+                    ~peaks["peak_id"].astype(int).isin(excluded_peak_ids)
+                ].copy()
+                matches, catalog = match_peaks(
+                    peaks,
+                    database,
+                    max_matches=max_matches,
+                    ion_filter=ion_filter,
+                    tolerance_nm=tolerance_nm,
+                    tolerance_cm1=tolerance_cm1,
+                )
             plot_path = Path(temporary_directory) / "annotated_spectrum.png"
             plot_results(
                 df,
@@ -2261,6 +2366,7 @@ def main():
                 y_axis_limits=y_axis_limits,
                 dark_background=dark_background,
                 show_intensity_background=show_intensity_background,
+                label_peak_ids=label_peak_ids,
             )
             plot_bytes = plot_path.read_bytes()
             publication_plot_path = Path(temporary_directory) / "publication_spectrum.png"
@@ -2284,6 +2390,7 @@ def main():
                 show_provisional_note=False,
                 dark_background=dark_background,
                 show_intensity_background=show_intensity_background,
+                label_peak_ids=label_peak_ids,
             )
             publication_plot_bytes = publication_plot_path.read_bytes()
     except (OSError, ValueError, pd.errors.ParserError) as exc:
@@ -2371,50 +2478,65 @@ def main():
     summary_columns[1].metric("Detected peaks", f"{len(peaks):,}")
     summary_columns[2].metric("Peaks with candidates", f"{matched_peak_count:,}")
 
-    st.image(plot_bytes, caption="Spectrum plot", use_container_width=True)
+    st.caption("Interactive peak selection plot is shown above.")
     st.caption("Integration limits (edit per peak)")
     st.write(
         "Limits default to each peak's FWHM boundaries. Area uses the raw, "
         "un-baseline-corrected intensity and trapezoidal integration."
     )
-    table_columns = st.columns([0.7, 1.0, 1.5, 1.5, 1.2])
+    table_columns = st.columns([0.7, 0.8, 1.0, 1.5, 1.5, 1.2, 1.0])
     for column, label in zip(
         table_columns,
         (
             "Peak_id",
+            "Selected",
             "X_peak",
             "Integration start (X1)",
             "Integration end (X2)",
             "Integrated area",
+            "Show label",
         ),
     ):
         column.markdown(f"**{label}**")
 
-    peaks = peaks.copy()
+    peaks_all = peaks_all.copy()
     integration_editor_key = (
         f"peak_integration_{spectrum_identity}_{smooth_window}_"
         f"{applied_prominence:.8g}_{distance_points}_{min_height}"
     )
-    if peaks.empty:
+    if peaks_all.empty:
         st.write("No peaks detected.")
     else:
-        for index, peak in peaks.iterrows():
-            row_columns = st.columns([0.7, 1.0, 1.5, 1.5, 1.2])
+        for index, peak in peaks_all.iterrows():
+            peak_id = int(peak["peak_id"])
+            row_columns = st.columns([0.7, 0.8, 1.0, 1.5, 1.5, 1.2, 1.0])
             row_columns[0].write(int(peak["peak_id"]))
-            row_columns[1].write(f"{peak['x_peak']:.6f}")
-            integration_x1 = row_columns[2].number_input(
+            is_selected = row_columns[1].checkbox(
+                "Selected",
+                value=peak_id not in excluded_peak_ids,
+                key=f"{integration_editor_key}_{peak_id}_selected",
+                label_visibility="collapsed",
+            )
+            if is_selected:
+                excluded_peak_ids.discard(peak_id)
+            else:
+                excluded_peak_ids.add(peak_id)
+            st.session_state[peak_selection_key] = sorted(excluded_peak_ids)
+
+            row_columns[2].write(f"{peak['x_peak']:.6f}")
+            integration_x1 = row_columns[3].number_input(
                 "Integration start (X1)",
                 value=float(peak["integration_x1"]),
                 format="%.6f",
                 label_visibility="collapsed",
-                key=f"{integration_editor_key}_{int(peak['peak_id'])}_x1",
+                key=f"{integration_editor_key}_{peak_id}_x1",
             )
-            integration_x2 = row_columns[3].number_input(
+            integration_x2 = row_columns[4].number_input(
                 "Integration end (X2)",
                 value=float(peak["integration_x2"]),
                 format="%.6f",
                 label_visibility="collapsed",
-                key=f"{integration_editor_key}_{int(peak['peak_id'])}_x2",
+                key=f"{integration_editor_key}_{peak_id}_x2",
             )
             try:
                 integrated_area = integrate_spectrum_interval(
@@ -2423,10 +2545,25 @@ def main():
             except (TypeError, ValueError) as exc:
                 st.error(f"Could not calculate peak integrated area: {exc}")
                 st.stop()
-            row_columns[4].write(f"{integrated_area:.6g}")
-            peaks.at[index, "integration_x1"] = integration_x1
-            peaks.at[index, "integration_x2"] = integration_x2
-            peaks.at[index, "integrated_area"] = integrated_area
+            row_columns[5].write(f"{integrated_area:.6g}")
+            peaks_all.at[index, "integration_x1"] = integration_x1
+            peaks_all.at[index, "integration_x2"] = integration_x2
+            peaks_all.at[index, "integrated_area"] = integrated_area
+            show_label = row_columns[6].checkbox(
+                "Show label",
+                value=peak_id in label_peak_ids,
+                key=f"{integration_editor_key}_{peak_id}_label",
+                label_visibility="collapsed",
+            )
+            if show_label:
+                label_peak_ids.add(peak_id)
+            else:
+                label_peak_ids.discard(peak_id)
+            st.session_state[label_selection_key] = sorted(label_peak_ids)
+
+        peaks = peaks_all.loc[
+            ~peaks_all["peak_id"].astype(int).isin(excluded_peak_ids)
+        ].copy()
 
     show_judd_ofelt = uploaded_file is not None and ion_filter == "Eu3+"
     if show_judd_ofelt:
