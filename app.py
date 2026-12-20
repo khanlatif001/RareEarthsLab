@@ -1766,6 +1766,87 @@ def main():
             background-color: var(--control-accent);
         }
 
+        /* Attractive, high-contrast sidebar layout */
+        [data-testid="stSidebar"] {
+            background:
+                radial-gradient(circle at 10% 0%, rgb(45 212 191 / 22%), transparent 34rem),
+                linear-gradient(180deg, #eefcf9 0%, #edf5ff 58%, #f7f9fc 100%);
+            border-right: 1px solid #b8d4d1;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+            background: transparent;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+            padding: 1.25rem 1rem 2rem;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stSidebar"] [data-testid="stCheckbox"] label,
+        [data-testid="stSidebar"] [data-testid="stToggle"] label,
+        [data-testid="stSidebar"] [data-testid="stRadio"] label {
+            font-size: 1.02rem;
+            line-height: 1.35;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stWidgetLabel"] {
+            margin-bottom: 0.28rem;
+        }
+
+        [data-testid="stSidebar"] h1,
+        [data-testid="stSidebar"] h2,
+        [data-testid="stSidebar"] h3 {
+            color: #183153;
+        }
+
+        [data-testid="stSidebar"] h2 {
+            margin: 1.1rem -0.15rem 0.75rem;
+            padding: 0.72rem 0.85rem;
+            border: 1px solid #99c8c3;
+            border-left: 5px solid #0f766e;
+            border-radius: 0.65rem;
+            background: linear-gradient(105deg, #ffffff 0%, #dff7f2 100%);
+            box-shadow: 0 5px 14px rgb(15 118 110 / 12%);
+            font-size: 1.28rem;
+            font-weight: 750;
+            letter-spacing: 0.01em;
+        }
+
+        [data-testid="stSidebar"] [data-baseweb="input"] input,
+        [data-testid="stSidebar"] [data-baseweb="select"] > div,
+        [data-testid="stSidebar"] [data-testid="stNumberInput"] input,
+        [data-testid="stSidebar"] [data-testid="stTextInput"] input {
+            min-height: 2.55rem;
+            font-size: 1rem;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] {
+            padding: 0.65rem;
+            border: 1px dashed #77aaa5;
+            border-radius: 0.75rem;
+            background: rgb(255 255 255 / 72%);
+            box-shadow: 0 4px 12px rgb(15 118 110 / 8%);
+        }
+
+        [data-testid="stSidebar"] [data-testid="stFileUploader"] section {
+            background: transparent;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stSlider"] {
+            padding-top: 0.15rem;
+            padding-bottom: 0.25rem;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stWidgetLabel"] p {
+            font-weight: 650;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+            font-size: 0.92rem;
+        }
+
         </style>
         """,
         unsafe_allow_html=True,
@@ -1784,6 +1865,7 @@ def main():
         st.error(f"Could not load the Carnall energy database: {exc}")
         st.stop()
 
+    st.sidebar.header("Spectrum Input")
     uploaded_files = st.sidebar.file_uploader(
         "Upload spectrum(s)", type=["txt", "csv", "dat"], accept_multiple_files=True
     )
