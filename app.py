@@ -2627,7 +2627,8 @@ def main():
         st.write(
             "Upload emission spectrum → detect peaks → match electronic transitions → "
             "inspect the annotated plot → calculate CIE color coordinates → "
-            "calculate light yield and download the results."
+            "calculate light yield, calculate Judd–Ofelt parameters (Eu³⁺) "
+            "and download the results."
         )
         st.stop()
 
