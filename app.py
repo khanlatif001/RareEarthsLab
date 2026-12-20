@@ -1896,6 +1896,35 @@ def main():
             font-size: 1.05rem;
         }
 
+        .jo-section-heading {
+            margin: 0.75rem 0 0.45rem;
+            padding: 0.32rem 0.6rem;
+            border-left: 0.28rem solid;
+            border-radius: 0.25rem;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.12rem;
+            font-weight: 750;
+            letter-spacing: 0.025em;
+        }
+
+        .jo-heading-wavelength {
+            border-left-color: #7c3aed;
+            color: #5b21b6;
+            background: linear-gradient(90deg, #ede9fe 0%, rgb(237 233 254 / 18%) 100%);
+        }
+
+        .jo-heading-areas {
+            border-left-color: #0f766e;
+            color: #115e59;
+            background: linear-gradient(90deg, #ccfbf1 0%, rgb(204 251 241 / 18%) 100%);
+        }
+
+        .jo-heading-material {
+            border-left-color: #2563eb;
+            color: #1d4ed8;
+            background: linear-gradient(90deg, #dbeafe 0%, rgb(219 234 254 / 18%) 100%);
+        }
+
         [data-testid="stMain"] [data-testid="stExpander"] {
             margin-bottom: 1rem;
             border: 1px solid #bdd4dc;
@@ -2997,7 +3026,11 @@ def main():
         jo_defaults = JuddOfeltInputs()
         jo_widget_key = f"judd_ofelt_{spectrum_identity}"
 
-        st.caption("Electronic transition positions (nm)")
+        st.markdown(
+            '<div class="jo-section-heading jo-heading-wavelength">'
+            "Electronic transition positions (nm)</div>",
+            unsafe_allow_html=True,
+        )
         wavelength_columns = st.columns(4)
         transition_wavelengths = {
             "Transition5D0_7F1": wavelength_columns[0].number_input(
@@ -3030,7 +3063,11 @@ def main():
             ),
         }
 
-        st.caption("Integrated transition peak areas (S)")
+        st.markdown(
+            '<div class="jo-section-heading jo-heading-areas">'
+            "Integrated transition peak areas (S)</div>",
+            unsafe_allow_html=True,
+        )
         area_columns = st.columns(5)
         transition_areas = {
             "S5D0_7F0": area_columns[0].number_input(
@@ -3070,7 +3107,11 @@ def main():
             ),
         }
 
-        st.caption("Refractive index and lifetime")
+        st.markdown(
+            '<div class="jo-section-heading jo-heading-material">'
+            "Refractive index and lifetime</div>",
+            unsafe_allow_html=True,
+        )
         material_columns = st.columns(2)
         refractive_index = material_columns[0].number_input(
             "Refractive index (n)",
