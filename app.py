@@ -501,38 +501,58 @@ def plot_results(df, smoothed, peaks, matches, output_png, axis_label,
     ax.yaxis.label.set_color(foreground_color)
     ax.grid(color=grid_color, alpha=0.2)
     if show_peak_labels:
-        x_lower, x_upper = sorted(ax.get_xlim())
-        y_lower, y_upper = sorted(ax.get_ylim())
-        x_width = x_upper - x_lower
-        left_boundary = x_lower + 0.35 * x_width
-        right_boundary = x_upper - 0.35 * x_width
-        top_cutoff = y_lower + 0.72 * (y_upper - y_lower)
+        def legend_overlap_score(location):
+            candidate = ax.legend(
+                facecolor="none", edgecolor="none", framealpha=0,
+                labelcolor=foreground_color, loc=location,
+            )
+            fig.canvas.draw()
+            renderer = fig.canvas.get_renderer()
+            legend_box = candidate.get_window_extent(renderer)
 
-        def corner_score(is_left):
-            if is_left:
-                corner_mask = x <= left_boundary
-            else:
-                corner_mask = x >= right_boundary
-            top_signal = (smoothed >= top_cutoff) & corner_mask
-            score = int(np.count_nonzero(top_signal))
-            if peaks is not None and not peaks.empty:
-                peak_x = peaks["x_peak"].to_numpy(float)
-                peak_y = peaks["intensity_smoothed"].to_numpy(float)
-                peak_corner = (
-                    peak_x <= left_boundary if is_left
-                    else peak_x >= right_boundary
+            def contains(display_x, display_y):
+                return (
+                    legend_box.x0 <= display_x <= legend_box.x1
+                    and legend_box.y0 <= display_y <= legend_box.y1
                 )
-                score += 4 * int(np.count_nonzero(
-                    (peak_y >= top_cutoff) & peak_corner
-                ))
+
+            score = 0
+            if peaks is not None and not peaks.empty:
+                peak_positions = ax.transData.transform(
+                    np.column_stack((
+                        peaks["x_peak"].to_numpy(float),
+                        peaks["intensity_smoothed"].to_numpy(float),
+                    ))
+                )
+                score += 10 * sum(
+                    contains(point_x, point_y)
+                    for point_x, point_y in peak_positions
+                )
+
+            for signal_y in (y, smoothed):
+                signal_positions = ax.transData.transform(
+                    np.column_stack((x, signal_y))
+                )
+                score += sum(
+                    contains(point_x, point_y)
+                    for point_x, point_y in signal_positions[::max(1, len(x) // 300)]
+                )
+
+            for text in ax.texts:
+                text_box = text.get_window_extent(renderer)
+                if legend_box.overlaps(text_box):
+                    score += 10
+
+            candidate.remove()
             return score
 
-        legend_location = (
-            "upper left" if corner_score(True) < corner_score(False)
-            else "upper right"
+        left_score = legend_overlap_score("upper left")
+        right_score = legend_overlap_score("upper right")
+        legend_location = "upper right" if right_score <= left_score else "upper left"
+        ax.legend(
+            facecolor="none", edgecolor="none", framealpha=0,
+            labelcolor=foreground_color, loc=legend_location,
         )
-        ax.legend(facecolor="none", edgecolor="none", framealpha=0,
-                  labelcolor=foreground_color, loc=legend_location)
     transcription_status = matches.get("transcription_status", pd.Series(dtype=str)).fillna("").astype(str)
     if (show_provisional_note and
             transcription_status.str.contains("provisional", case=False).any()):
