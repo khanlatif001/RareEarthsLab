@@ -1896,6 +1896,12 @@ def main():
             font-size: 1.05rem;
         }
 
+        [data-testid="stDownloadButton"] button {
+            width: 100%;
+            min-width: 100%;
+            white-space: nowrap;
+        }
+
         .jo-section-heading {
             margin: 0.75rem 0 0.45rem;
             padding: 0.32rem 0.6rem;
@@ -3185,38 +3191,45 @@ def main():
                 use_container_width=True,
             )
 
-    downloads = st.columns(5)
+    csv_downloads = st.columns(3)
+    csv_downloads[0].download_button(
+        "Transition matches CSV",
+        matches.to_csv(index=False),
+        file_name="peak_transition_matches.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
+    csv_downloads[1].download_button(
+        "Transition catalog CSV",
+        catalog.to_csv(index=False),
+        file_name="database_transition_catalog.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
+    csv_downloads[2].download_button(
+        "Converted spectrum CSV",
+        df.to_csv(index=False),
+        file_name="spectrum_with_converted_energy.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
+
+    downloads = st.columns(3)
     downloads[0].download_button(
         "Detected peaks CSV",
         peaks.to_csv(index=False),
         file_name="detected_peaks.csv",
         mime="text/csv",
-    )
-    downloads[1].download_button(
-        "Transition matches CSV",
-        matches.to_csv(index=False),
-        file_name="peak_transition_matches.csv",
-        mime="text/csv",
+        use_container_width=True,
     )
     downloads[2].download_button(
-        "Transition catalog CSV",
-        catalog.to_csv(index=False),
-        file_name="database_transition_catalog.csv",
-        mime="text/csv",
-    )
-    downloads[3].download_button(
-        "Converted spectrum CSV",
-        df.to_csv(index=False),
-        file_name="spectrum_with_converted_energy.csv",
-        mime="text/csv",
-    )
-    downloads[4].download_button(
         "Save plot",
         publication_plot_bytes,
         file_name="annotated_spectrum_300dpi.png",
         mime="image/png",
         help="Exported at 300 dpi with a 7 x 4.5 inch figure size.",
         key="publication_ready_plot_download",
+        use_container_width=True,
     )
 
     st.markdown(
