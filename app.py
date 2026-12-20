@@ -927,10 +927,12 @@ def render_apparent_xeol_yield(
                 "d in the same length unit as h."
             )
 
-        calculate_clicked = st.button(
+        calculate_button_columns = st.columns([1, 2, 1])
+        calculate_clicked = calculate_button_columns[1].button(
             "Calculate relative light yield",
             key=f"apparent_calculate_{spectrum_identity}",
             type="primary",
+            use_container_width=True,
         )
         calculation_inputs = {
             "reference_light_yield_photons_per_mev": reference_light_yield,
