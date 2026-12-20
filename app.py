@@ -2215,7 +2215,9 @@ def main():
 
     st.sidebar.header("Spectrum Input")
     uploaded_files = st.sidebar.file_uploader(
-        "Upload spectrum(s)", type=["txt", "csv", "dat"], accept_multiple_files=True
+        "Upload emission spectrum(s)",
+        type=["txt", "csv", "dat"],
+        accept_multiple_files=True,
     )
     axis_options = {
         "Automatic detection": "auto",
@@ -2623,8 +2625,9 @@ def main():
         )
         st.markdown("#### Analysis workflow")
         st.write(
-            "Upload spectrum → detect peaks → match transitions → "
-            "inspect the annotated plot and download the results."
+            "Upload emission spectrum → detect peaks → match electronic transitions → "
+            "inspect the annotated plot → calculate CIE color coordinates → "
+            "calculate light yield and download the results."
         )
         st.stop()
 
