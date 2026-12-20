@@ -2448,13 +2448,16 @@ def main():
     if peaks_all.empty:
         st.write("No peaks detected.")
     else:
+        peak_selection_changed = False
+        label_selection_changed = False
         for index, peak in peaks_all.iterrows():
             peak_id = int(peak["peak_id"])
             row_columns = st.columns([0.7, 0.8, 1.0, 1.5, 1.5, 1.2, 1.0])
             row_columns[0].write(int(peak["peak_id"]))
+            was_selected = peak_id not in excluded_peak_ids
             is_selected = row_columns[1].checkbox(
                 "Selected",
-                value=peak_id not in excluded_peak_ids,
+                value=was_selected,
                 key=f"{integration_editor_key}_{peak_id}_selected",
                 label_visibility="collapsed",
             )
@@ -2462,6 +2465,9 @@ def main():
                 excluded_peak_ids.discard(peak_id)
             else:
                 excluded_peak_ids.add(peak_id)
+            peak_selection_changed = peak_selection_changed or (
+                is_selected != was_selected
+            )
             st.session_state[peak_selection_key] = sorted(excluded_peak_ids)
 
             row_columns[2].write(f"{peak['x_peak']:.6f}")
@@ -2490,9 +2496,10 @@ def main():
             peaks_all.at[index, "integration_x1"] = integration_x1
             peaks_all.at[index, "integration_x2"] = integration_x2
             peaks_all.at[index, "integrated_area"] = integrated_area
+            was_labeled = peak_id in label_peak_ids
             show_label = row_columns[6].checkbox(
                 "Show label",
-                value=peak_id in label_peak_ids,
+                value=was_labeled,
                 key=f"{integration_editor_key}_{peak_id}_label",
                 label_visibility="collapsed",
             )
@@ -2500,11 +2507,16 @@ def main():
                 label_peak_ids.add(peak_id)
             else:
                 label_peak_ids.discard(peak_id)
+            label_selection_changed = label_selection_changed or (
+                show_label != was_labeled
+            )
             st.session_state[label_selection_key] = sorted(label_peak_ids)
 
         peaks = peaks_all.loc[
             ~peaks_all["peak_id"].astype(int).isin(excluded_peak_ids)
         ].copy()
+        if peak_selection_changed or label_selection_changed:
+            st.rerun()
 
     show_judd_ofelt = uploaded_file is not None and ion_filter == "Eu3+"
     if show_judd_ofelt:
