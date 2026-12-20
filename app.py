@@ -2018,6 +2018,117 @@ def main():
             line-height: 1.5;
         }
 
+        /* Polished references footer */
+        .luminescence-references {
+            margin: 2.2rem 0 1rem;
+            padding: 1.5rem;
+            border: 1px solid #b9cad8;
+            border-radius: 1.15rem;
+            background:
+                radial-gradient(circle at 95% 5%, rgb(99 102 241 / 12%), transparent 20rem),
+                linear-gradient(145deg, #f8fbff 0%, #eef7fb 58%, #f4faf8 100%);
+            box-shadow: 0 14px 34px rgb(51 65 85 / 12%);
+        }
+
+        .references-heading {
+            margin-bottom: 1.05rem;
+            padding-left: 0.35rem;
+        }
+
+        .references-kicker {
+            color: #0f766e;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .references-heading h2 {
+            margin: 0.15rem 0 0;
+            color: #17324d;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.05rem;
+        }
+
+        .reference-card {
+            display: grid;
+            grid-template-columns: 4.1rem 1fr;
+            gap: 1rem;
+            margin-top: 0.85rem;
+            padding: 1.1rem 1.25rem;
+            border: 1px solid;
+            border-radius: 0.9rem;
+            box-shadow: 0 8px 20px rgb(51 65 85 / 9%);
+        }
+
+        .reference-card-primary {
+            border-color: #78b6d6;
+            background: linear-gradient(105deg, #eef8ff 0%, #dcefff 100%);
+        }
+
+        .reference-card-jo {
+            border-color: #8ecbbd;
+            background: linear-gradient(105deg, #effbf7 0%, #dff4ed 100%);
+        }
+
+        .reference-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.25rem;
+            height: 3.25rem;
+            border-radius: 50%;
+            color: #ffffff;
+            background: #17324d;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .reference-card-jo .reference-number {
+            background: #0f766e;
+        }
+
+        .reference-content p {
+            margin: 0;
+        }
+
+        .reference-note {
+            color: #31516b;
+            font-size: 0.96rem;
+            font-weight: 800;
+        }
+
+        .reference-citation {
+            margin-top: 0.38rem !important;
+            color: #213b53;
+            font-size: 1.02rem;
+            line-height: 1.55;
+        }
+
+        .reference-link {
+            display: inline-block;
+            margin-top: 0.55rem;
+            color: #075985 !important;
+            font-size: 0.98rem;
+            font-weight: 800;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            .luminescence-references {
+                padding: 1rem;
+            }
+            .reference-card {
+                grid-template-columns: 1fr;
+            }
+            .reference-number {
+                width: 2.8rem;
+                height: 2.8rem;
+            }
+        }
+
         /* Featured analysis sections */
         .st-key-cie_section [data-testid="stExpander"],
         .st-key-relative_xeol_section [data-testid="stExpander"],
@@ -3063,18 +3174,32 @@ def main():
         key="publication_ready_plot_download",
     )
 
-    st.divider()
     st.markdown(
-        "If you use LuminescenceLab in your research, please cite: "
-        "Khan, L. U. et al. (2026). “Lighting up materials with X-rays: "
-        "Advanced X-ray excited optical luminescence probe at the "
-        "BM08-XAFS/XRF beamline, SESAME.” *IUCrJ*, **13**. "
-        "[View the manuscript](https://journals.iucr.org/m/issues/2026/06/00/ro5048/index.html)\n\n"
-        "For work involving calculation of Judd-Ofelt (JO) parameters, also cite: "
-        "Khan, L. U. et al. (2014). “Red-green emitting and superparamagnetic "
-        "nanomarkers containing Fe₃O₄ functionalized with calixarene and rare "
-        "earth complexes.” *Inorganic Chemistry*, **53**(24), 12902–12910. "
-        "[https://doi.org/10.1021/ic5018856](https://doi.org/10.1021/ic5018856)"
+        """
+        <section class="luminescence-references">
+          <div class="references-heading">
+            <span class="references-kicker">Citations &amp; acknowledgements</span>
+            <h2>References</h2>
+          </div>
+          <div class="reference-card reference-card-primary">
+            <div class="reference-number">01</div>
+            <div class="reference-content">
+              <p class="reference-note">If you use LuminescenceLab in your research, please cite:</p>
+              <p class="reference-citation">Khan, L. U. et al. (2026). “Lighting up materials with X-rays: Advanced X-ray excited optical luminescence probe at the BM08-XAFS/XRF beamline, SESAME.” <em>IUCrJ</em>, <strong>13</strong>.</p>
+              <a class="reference-link" href="https://journals.iucr.org/m/issues/2026/06/00/ro5048/index.html" target="_blank" rel="noopener noreferrer">View the manuscript <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="reference-card reference-card-jo">
+            <div class="reference-number">02</div>
+            <div class="reference-content">
+              <p class="reference-note">For work involving calculation of Judd–Ofelt (JO) parameters, also cite:</p>
+              <p class="reference-citation">Khan, L. U. et al. (2014). “Red-green emitting and superparamagnetic nanomarkers containing Fe₃O₄ functionalized with calixarene and rare earth complexes.” <em>Inorganic Chemistry</em>, <strong>53</strong>(24), 12902–12910.</p>
+              <a class="reference-link" href="https://doi.org/10.1021/ic5018856" target="_blank" rel="noopener noreferrer">https://doi.org/10.1021/ic5018856 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+        """,
+        unsafe_allow_html=True,
     )
 
 
