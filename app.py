@@ -18,6 +18,7 @@ from pathlib import Path
 import tempfile
 import numpy as np
 import pandas as pd
+from pyparsing import ParseException
 from scipy.signal import find_peaks, peak_widths, savgol_filter
 import matplotlib.pyplot as plt
 import streamlit as st
@@ -176,7 +177,9 @@ def format_state(state):
     if not match:
         return str(state)
     multiplicity, term, angular_momentum = match.groups()
-    return rf"$^{{{multiplicity}}}{term}_{{{angular_momentum}}}$"
+    superscripts = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+    subscripts = str.maketrans("0123456789/", "₀₁₂₃₄₅₆₇₈₉/")
+    return f"{multiplicity.translate(superscripts)}{term}{angular_momentum.translate(subscripts)}"
 
 
 def format_ion(ion):
@@ -185,7 +188,8 @@ def format_ion(ion):
     if not match:
         return str(ion)
     element, charge = match.groups()
-    return rf"{element}$^{{{charge}}}$"
+    superscripts = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
+    return f"{element}{charge.translate(superscripts)}"
 
 
 def detect_peaks(df, axis="wavelength_nm", smooth_window= 9, polyorder=3,
@@ -463,11 +467,21 @@ def plot_results(df, smoothed, peaks, matches, output_png, axis_label,
             label_above = p["intensity_smoothed"] <= display_max * 0.55
             offset = (0, 8) if label_above else (0, -8)
             vertical_alignment = "bottom" if label_above else "top"
-            ax.annotate(label, (p["x_peak"], p["intensity_smoothed"]),
-                        xytext=offset, textcoords="offset points",
-                        fontsize=peak_label_fontsize, color=foreground_color, rotation=90,
-                        bbox={"facecolor": "none", "edgecolor": "none", "pad": 1.5},
-                        ha="center", va=vertical_alignment)
+            try:
+                ax.annotate(label, (p["x_peak"], p["intensity_smoothed"]),
+                            xytext=offset, textcoords="offset points",
+                            fontsize=peak_label_fontsize, color=foreground_color, rotation=90,
+                            bbox={"facecolor": "none", "edgecolor": "none", "pad": 1.5},
+                            ha="center", va=vertical_alignment)
+            except Exception:
+                ax.annotate(
+                    str(label).replace("$", ""),
+                    (p["x_peak"], p["intensity_smoothed"]),
+                    xytext=offset, textcoords="offset points",
+                    fontsize=peak_label_fontsize, color=foreground_color, rotation=90,
+                    bbox={"facecolor": "none", "edgecolor": "none", "pad": 1.5},
+                    ha="center", va=vertical_alignment,
+                )
     if x_axis_limits is not None:
         ax.set_xlim(*x_axis_limits)
     elif x.min() < 350 and x.max() > 900 and "Wavelength" in axis_label:
@@ -2320,7 +2334,7 @@ def main():
                 label_peak_ids=label_peak_ids,
             )
             publication_plot_bytes = publication_plot_path.read_bytes()
-    except (OSError, ValueError, pd.errors.ParserError) as exc:
+    except (OSError, ValueError, pd.errors.ParserError, ParseException) as exc:
         st.error(f"Could not analyze the uploaded spectrum: {exc}")
         st.stop()
 
