@@ -1784,6 +1784,60 @@ def main():
             line-height: 1.55;
         }
 
+        .principal-guidance-card {
+            margin: 1.15rem 0 1rem;
+            padding: 1.25rem 1.35rem 1.1rem;
+            border: 1px solid #c7d2fe;
+            border-top: 0.32rem solid #6366f1;
+            border-radius: 1rem;
+            background:
+                radial-gradient(circle at 96% 12%, rgb(124 58 237 / 10%), transparent 13rem),
+                linear-gradient(145deg, #ffffff 0%, #f5f7ff 58%, #f7f4ff 100%);
+            box-shadow: 0 12px 28px rgb(67 56 202 / 13%);
+        }
+
+        .principal-guidance-card h4 {
+            margin: 0 0 0.55rem;
+            color: #312e81;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.48rem;
+            font-weight: 800;
+            letter-spacing: 0.018em;
+        }
+
+        .principal-guidance-card p {
+            margin: 0;
+            color: #40516d;
+            font-size: 1.08rem;
+            line-height: 1.62;
+        }
+
+        .principal-workflow-card {
+            margin-top: 0.9rem;
+            padding: 1rem 1.15rem;
+            border: 1px solid #b9e5dc;
+            border-left: 0.32rem solid #0f766e;
+            border-radius: 1rem;
+            background: linear-gradient(120deg, #f3fffb 0%, #eff6ff 100%);
+            box-shadow: 0 10px 24px rgb(15 118 110 / 11%);
+        }
+
+        .principal-workflow-card h4 {
+            margin: 0 0 0.55rem;
+            color: #115e59;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.48rem;
+            font-weight: 800;
+        }
+
+        .principal-workflow-card p {
+            margin: 0;
+            color: #28506a;
+            font-size: 1.08rem;
+            font-weight: 650;
+            line-height: 1.68;
+        }
+
         .stButton > button:focus-visible,
         .stDownloadButton > button:focus-visible,
         [data-testid="stFileUploader"] button:focus-visible {
@@ -2764,17 +2818,23 @@ def main():
         ]
     if uploaded_file is None:
         st.info("Upload one or more TXT, CSV or DAT spectra using the sidebar.")
-        st.markdown("#### Supported input")
-        st.write(
-            "A text file with two columns: spectral position and intensity. "
-            "Whitespace-, comma- and semicolon-separated files are supported."
+        st.markdown(
+            '<section class="principal-guidance-card">'
+            "<h4>Supported input</h4>"
+            "<p>A text file with two columns: spectral position and intensity. "
+            "Whitespace-, comma- and semicolon-separated files are supported.</p>"
+            "</section>",
+            unsafe_allow_html=True,
         )
-        st.markdown("#### Analysis workflow")
-        st.write(
-            "Upload emission spectrum → detect peaks → match electronic transitions → "
+        st.markdown(
+            '<section class="principal-workflow-card">'
+            "<h4>Analysis workflow</h4>"
+            "<p>Upload emission spectrum → detect peaks → match electronic transitions → "
             "inspect the annotated plot → calculate CIE color coordinates → "
             "calculate light yield, calculate Judd–Ofelt parameters (Eu³⁺) "
-            "and download the results."
+            "and download the results.</p>"
+            "</section>",
+            unsafe_allow_html=True,
         )
         st.stop()
 
