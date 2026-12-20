@@ -484,8 +484,38 @@ def plot_results(df, smoothed, peaks, matches, output_png, axis_label,
     ax.yaxis.label.set_color(foreground_color)
     ax.grid(color=grid_color, alpha=0.2)
     if show_peak_labels:
+        x_lower, x_upper = sorted(ax.get_xlim())
+        y_lower, y_upper = sorted(ax.get_ylim())
+        x_width = x_upper - x_lower
+        left_boundary = x_lower + 0.35 * x_width
+        right_boundary = x_upper - 0.35 * x_width
+        top_cutoff = y_lower + 0.72 * (y_upper - y_lower)
+
+        def corner_score(is_left):
+            if is_left:
+                corner_mask = x <= left_boundary
+            else:
+                corner_mask = x >= right_boundary
+            top_signal = (smoothed >= top_cutoff) & corner_mask
+            score = int(np.count_nonzero(top_signal))
+            if peaks is not None and not peaks.empty:
+                peak_x = peaks["x_peak"].to_numpy(float)
+                peak_y = peaks["intensity_smoothed"].to_numpy(float)
+                peak_corner = (
+                    peak_x <= left_boundary if is_left
+                    else peak_x >= right_boundary
+                )
+                score += 4 * int(np.count_nonzero(
+                    (peak_y >= top_cutoff) & peak_corner
+                ))
+            return score
+
+        legend_location = (
+            "upper left" if corner_score(True) < corner_score(False)
+            else "upper right"
+        )
         ax.legend(facecolor="none", edgecolor="none", framealpha=0,
-                  labelcolor=foreground_color)
+                  labelcolor=foreground_color, loc=legend_location)
     transcription_status = matches.get("transcription_status", pd.Series(dtype=str)).fillna("").astype(str)
     if (show_provisional_note and
             transcription_status.str.contains("provisional", case=False).any()):
