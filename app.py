@@ -21,7 +21,6 @@ import pandas as pd
 from scipy.signal import find_peaks, peak_widths, savgol_filter
 import matplotlib.pyplot as plt
 import streamlit as st
-import plotly.graph_objects as go
 from Judd_Ofelt.omega_parameters import (
     Inputs as JuddOfeltInputs,
     calculate as calculate_judd_ofelt,
@@ -2275,139 +2274,6 @@ def main():
                 tolerance_cm1=tolerance_cm1,
             )
 
-            if not peaks_all.empty:
-                interactive_figure = go.Figure()
-                plot_y_lower = y_axis_limits[0] if y_axis_limits is not None else float(np.min(df["intensity"]))
-                plot_y_upper = y_axis_limits[1] if y_axis_limits is not None else float(np.max(df["intensity"]))
-                if show_intensity_background:
-                    raw_intensity = df["intensity"].to_numpy(float)
-                    intensity_span = float(np.ptp(raw_intensity))
-                    if intensity_span > 0:
-                        normalized_intensity = (raw_intensity - np.min(raw_intensity)) / intensity_span
-                        background_y = np.linspace(plot_y_lower, plot_y_upper, 32)
-                        background_z = np.tile(normalized_intensity, (32, 1))
-                        interactive_figure.add_trace(go.Heatmap(
-                            x=df["x"].to_numpy(float),
-                            y=background_y,
-                            z=background_z,
-                            colorscale=background_colormap.capitalize(),
-                            showscale=True,
-                            hoverinfo="skip",
-                        ))
-                interactive_figure.add_trace(go.Scatter(
-                    x=df["x"].to_numpy(float),
-                    y=df["intensity"].to_numpy(float),
-                    mode="lines",
-                    name="Experimental spectrum",
-                    line={"color": experimental_color if 'experimental_color' in locals() else ("#ffd447" if dark_background else "#0072B2"),
-                          "width": spectrum_linewidth},
-                ))
-                interactive_figure.add_trace(go.Scatter(
-                    x=df["x"].to_numpy(float),
-                    y=smoothed,
-                    mode="lines",
-                    name="Smoothed signal",
-                    line={"color": smoothed_signal_color, "width": spectrum_linewidth},
-                ))
-                interactive_figure.add_trace(go.Scatter(
-                    x=peaks["x_peak"].to_numpy(float) if not peaks.empty else [],
-                    y=peaks["intensity_smoothed"].to_numpy(float) if not peaks.empty else [],
-                    mode="markers",
-                    name="Detected peaks (click to deselect)",
-                    customdata=peaks["peak_id"].astype(int).tolist() if not peaks.empty else [],
-                    marker={"size": 10, "symbol": "circle-open"},
-                    hovertemplate="Peak %{customdata}<br>x=%{x:.6f}<br>intensity=%{y:.6f}<extra></extra>",
-                ))
-                if show_peak_labels:
-                    for _, peak in peaks.iterrows():
-                        peak_id = int(peak["peak_id"])
-                        if peak_id not in label_peak_ids:
-                            continue
-                        peak_matches = matches[
-                            (matches["peak_id"] == peak_id)
-                            & matches.get("status", pd.Series(dtype=str)).isin(["CANDIDATE_MATCH"])
-                        ]
-                        if not peak_matches.empty and pd.notna(peak_matches.iloc[0].get("ion")):
-                            match = peak_matches.iloc[0]
-                            label = (
-                                f'{format_ion(match["ion"])} {format_state(match["upper_state"])} → '
-                                f'{format_state(match["lower_state"])}<br>'
-                                f'Ref {float(match["reference_wavelength_nm"]):.1f} nm '
-                                f'(Δ {float(match["delta_reference_minus_observed_nm"]):+.1f} nm)'
-                            )
-                        else:
-                            label = f"Peak {peak_id}: no database match"
-                        label += f'<br>{float(peak["x_peak"]):.1f} nm'
-                        interactive_figure.add_annotation(
-                            x=float(peak["x_peak"]),
-                            y=float(peak["intensity_smoothed"]),
-                            text=label,
-                            textangle=-90,
-                            showarrow=False,
-                            yshift=10,
-                            font={"size": peak_label_fontsize,
-                                  "color": "#ffffff" if dark_background else "#000000"},
-                        )
-                interactive_figure.update_layout(
-                    height=450,
-                    template="plotly_dark" if dark_background else "plotly_white",
-                    paper_bgcolor="#050505" if dark_background else "white",
-                    plot_bgcolor="#050505" if dark_background else "white",
-                    xaxis_title=df.attrs.get("axis_label", axis_options[axis_label]),
-                    yaxis_title="Intensity (a.u.)",
-                    legend={"x": 0.01, "y": 0.99, "xanchor": "left", "yanchor": "top"},
-                    margin={"l": 55, "r": 20, "t": 35, "b": 55},
-                )
-                if x_axis_limits is not None:
-                    interactive_figure.update_xaxes(range=x_axis_limits)
-                if y_axis_limits is not None:
-                    interactive_figure.update_yaxes(range=y_axis_limits)
-                interactive_selection = st.plotly_chart(
-                    interactive_figure,
-                    key=f"{peak_selection_key}_plot",
-                    on_select="rerun",
-                    selection_mode="points",
-                )
-                selected_points = getattr(
-                    getattr(interactive_selection, "selection", None),
-                    "points",
-                    [],
-                )
-                if not selected_points:
-                    try:
-                        selected_points = interactive_selection["selection"]["points"]
-                    except (KeyError, TypeError):
-                        selected_points = []
-                for point in selected_points:
-                    try:
-                        peak_id = int(
-                            point.get("customdata")
-                            if isinstance(point, dict)
-                            else point.customdata
-                        )
-                    except (AttributeError, KeyError, TypeError, ValueError):
-                        point_index = (
-                            point.get("point_index")
-                            if isinstance(point, dict)
-                            else getattr(point, "point_index", None)
-                        )
-                        if point_index is None or int(point_index) >= len(peaks):
-                            continue
-                        peak_id = int(peaks.iloc[int(point_index)]["peak_id"])
-                    excluded_peak_ids.add(peak_id)
-                    st.session_state[peak_selection_key] = sorted(excluded_peak_ids)
-
-                peaks = peaks.loc[
-                    ~peaks["peak_id"].astype(int).isin(excluded_peak_ids)
-                ].copy()
-                matches, catalog = match_peaks(
-                    peaks,
-                    database,
-                    max_matches=max_matches,
-                    ion_filter=ion_filter,
-                    tolerance_nm=tolerance_nm,
-                    tolerance_cm1=tolerance_cm1,
-                )
             plot_path = Path(temporary_directory) / "annotated_spectrum.png"
             plot_results(
                 df,
@@ -2539,7 +2405,6 @@ def main():
     summary_columns[1].metric("Detected peaks", f"{len(peaks):,}")
     summary_columns[2].metric("Peaks with candidates", f"{matched_peak_count:,}")
 
-    st.caption("Interactive peak selection plot is shown above.")
     st.image(plot_bytes, caption="Annotated spectrum plot", use_container_width=True)
     st.caption("Integration limits (edit per peak)")
     st.write(
