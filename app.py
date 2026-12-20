@@ -1722,6 +1722,48 @@ def main():
             box-shadow: 0 10px 22px rgb(99 102 241 / 32%);
         }
 
+        .st-key-comparison_plot_layout {
+            width: fit-content;
+            margin: 0.15rem 0 0.8rem;
+            padding: 0.65rem 0.75rem 0.7rem;
+            border: 1px solid #c7d2fe;
+            border-radius: 0.85rem;
+            background: linear-gradient(145deg, #f8fafc 0%, #eef2ff 100%);
+            box-shadow: 0 7px 18px rgb(99 102 241 / 12%);
+        }
+
+        .st-key-comparison_plot_layout [data-testid="stWidgetLabel"] p {
+            margin-bottom: 0.45rem;
+            color: #312e81;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            letter-spacing: 0.025em;
+        }
+
+        .st-key-comparison_plot_layout [role="radiogroup"] {
+            gap: 0.45rem;
+        }
+
+        .st-key-comparison_plot_layout [role="radiogroup"] label {
+            margin: 0;
+            padding: 0.48rem 1.15rem;
+            border: 1px solid #a5b4fc;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #4338ca;
+            font-size: 1rem;
+            font-weight: 750;
+            box-shadow: 0 3px 8px rgb(67 56 202 / 10%);
+        }
+
+        .st-key-comparison_plot_layout [role="radiogroup"] label:has(input:checked) {
+            border-color: #6366f1;
+            background: linear-gradient(105deg, #6366f1 0%, #7c3aed 100%);
+            color: #ffffff;
+            box-shadow: 0 5px 12px rgb(99 102 241 / 28%);
+        }
+
         .stButton > button:focus-visible,
         .stDownloadButton > button:focus-visible,
         [data-testid="stFileUploader"] button:focus-visible {
@@ -2290,6 +2332,7 @@ def main():
             "Plot layout",
             ["Overlay", "Stacked"],
             horizontal=True,
+            key="comparison_plot_layout",
         )
         try:
             with tempfile.TemporaryDirectory() as temporary_directory:
