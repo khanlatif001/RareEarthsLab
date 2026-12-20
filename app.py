@@ -739,11 +739,11 @@ def render_apparent_xeol_yield(
     ):
         st.markdown(
             r"""
-            \[
+            $$
             LY_a(s)=LY_{\mathrm{ref}}
-            \frac{\int I_s(\lambda)D(\lambda),d\lambda}
-                 {\int I_{\mathrm{ref}}(\lambda)D(\lambda),d\lambda}
-            \]
+            \frac{\displaystyle\int I_s(\lambda)D(\lambda)\,d\lambda}
+                 {\displaystyle\int I_{\mathrm{ref}}(\lambda)D(\lambda)\,d\lambda}
+            $$
             Upload the sample spectrum currently open in the app and a reference
             measured with comparable X-ray fluence, collection geometry, and
             detector settings. The output is on the reference's photons/MeV scale;
