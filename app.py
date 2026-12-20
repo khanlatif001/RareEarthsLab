@@ -1968,6 +1968,56 @@ def main():
             font-size: 1rem;
         }
 
+        /* Unique LuminescenceLab hero heading */
+        .luminescence-hero {
+            margin: 0.15rem 0 1.35rem;
+            padding: 1.65rem 2rem 1.45rem;
+            border: 1px solid rgb(80 158 180 / 38%);
+            border-left: 8px solid #0f766e;
+            border-radius: 1.15rem;
+            background:
+                radial-gradient(circle at 92% 18%, rgb(45 212 191 / 24%), transparent 17rem),
+                radial-gradient(circle at 8% 100%, rgb(99 102 241 / 16%), transparent 22rem),
+                linear-gradient(118deg, #ffffff 0%, #edf9ff 52%, #eefbf7 100%);
+            box-shadow:
+                0 14px 38px rgb(51 65 85 / 13%),
+                inset 0 1px 0 rgb(255 255 255 / 90%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luminescence-hero::after {
+            content: "";
+            position: absolute;
+            right: -3.5rem;
+            bottom: -4.5rem;
+            width: 13rem;
+            height: 13rem;
+            border: 1.1rem solid rgb(15 118 110 / 8%);
+            border-radius: 50%;
+        }
+
+        .luminescence-hero h1 {
+            max-width: 1050px;
+            margin: 0;
+            color: #163657;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.35rem, 4vw, 3.45rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+            text-shadow: 0 3px 18px rgb(15 118 110 / 12%);
+        }
+
+        .luminescence-hero p {
+            max-width: 980px;
+            margin: 0.72rem 0 0;
+            color: #38566f;
+            font-size: 1.18rem;
+            font-weight: 570;
+            line-height: 1.5;
+        }
+
         /* Featured analysis sections */
         .st-key-cie_section [data-testid="stExpander"],
         .st-key-relative_xeol_section [data-testid="stExpander"],
@@ -2034,10 +2084,14 @@ def main():
         """,
         unsafe_allow_html=True,
     )
-    st.title("LuminescenceLab: Rare Earth Spectral Analysis")
-    st.write(
-        "Detect emission peaks and compare their transition energies with the "
-        "available Carnall energy-level database."
+    st.markdown(
+        """
+        <section class="luminescence-hero">
+          <h1>LuminescenceLab: Rare Earth Spectral Analysis</h1>
+          <p>Detect emission peaks and compare their transition energies with the available Carnall energy-level database.</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
     )
 
     database_path = Path(__file__).resolve().with_name("carnall_energy_database.json")
