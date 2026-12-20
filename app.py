@@ -507,7 +507,12 @@ def plot_results(df, smoothed, peaks, matches, output_png, axis_label,
                 labelcolor=foreground_color, loc=location,
             )
             fig.canvas.draw()
-            renderer = fig.canvas.get_renderer()
+            renderer = getattr(fig.canvas, "get_renderer", lambda: None)()
+            if renderer is None:
+                renderer = getattr(fig, "_cachedRenderer", None)
+            if renderer is None:
+                candidate.remove()
+                return 0
             legend_box = candidate.get_window_extent(renderer)
 
             def contains(display_x, display_y):
