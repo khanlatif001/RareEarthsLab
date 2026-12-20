@@ -1764,6 +1764,26 @@ def main():
             box-shadow: 0 5px 12px rgb(99 102 241 / 28%);
         }
 
+        .spectra-comparison-heading {
+            margin: 1.15rem 0 0.35rem;
+            color: #243b70;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.72rem;
+            font-weight: 800;
+            letter-spacing: 0.018em;
+        }
+
+        .spectra-comparison-description {
+            margin: 0 0 0.85rem;
+            padding: 0.72rem 0.9rem;
+            border-left: 0.28rem solid #4f46e5;
+            border-radius: 0.35rem;
+            background: linear-gradient(90deg, #eef2ff 0%, rgb(238 242 255 / 18%) 100%);
+            color: #40516d;
+            font-size: 1.02rem;
+            line-height: 1.55;
+        }
+
         .stButton > button:focus-visible,
         .stDownloadButton > button:focus-visible,
         [data-testid="stFileUploader"] button:focus-visible {
@@ -2323,10 +2343,16 @@ def main():
     }
     axis_label = st.sidebar.selectbox("Spectral position axis", list(axis_options))
     if len(uploaded_files) > 1:
-        st.subheader("Spectra Comparison")
-        st.write(
+        st.markdown(
+            '<h3 class="spectra-comparison-heading">Spectra Comparison</h3>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<p class="spectra-comparison-description">'
             "Each uploaded spectrum is plotted independently using its original "
             "intensity values. No spectra are combined, averaged, or normalized."
+            "</p>",
+            unsafe_allow_html=True,
         )
         comparison_mode = st.radio(
             "Plot layout",
