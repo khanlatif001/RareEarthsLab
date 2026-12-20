@@ -2472,11 +2472,13 @@ def main():
             st.error(f"Could not plot the uploaded scans: {exc}")
             st.stop()
         st.image(comparison_plot_bytes, use_container_width=True)
-        st.download_button(
+        download_plot_columns = st.columns([1, 2, 1])
+        download_plot_columns[1].download_button(
             "Download comparison plot",
             comparison_plot_bytes,
             file_name="spectrum_comparison.png",
             mime="image/png",
+            use_container_width=True,
         )
         with st.expander(
             "CIE 1931 2° chromaticity coordinates",
