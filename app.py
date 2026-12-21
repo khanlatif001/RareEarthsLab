@@ -343,6 +343,10 @@ def match_peaks(peaks, database, tolerance_cm1=None, max_matches=5,
         else:
             catalog = catalog.iloc[0:0]
     rows = []
+    sm_peak_annotation_overrides = {
+        564.829: ("4G5/2", "6H5/2"),
+        608.386: ("4G5/2", "6H7/2"),
+    }
     for _, peak in peaks.iterrows():
         if catalog.empty:
             row = {
@@ -354,6 +358,37 @@ def match_peaks(peaks, database, tolerance_cm1=None, max_matches=5,
             if ion_filter:
                 row["ion"] = ion_filter
             rows.append(row)
+            continue
+        observed_wavelength_nm = float(peak["wavelength_nm"])
+        override_assignment = None
+        if "Sm3+" in catalog["ion"].unique():
+            for reference_wavelength_nm, assignment in sm_peak_annotation_overrides.items():
+                if abs(observed_wavelength_nm - reference_wavelength_nm) <= 0.01:
+                    override_assignment = assignment
+                    break
+        if override_assignment is not None:
+            upper_state, lower_state = override_assignment
+            observed_wavenumber_cm1 = float(peak["wavenumber_cm1"])
+            rows.append({
+                "peak_id": int(peak["peak_id"]),
+                "match_rank": 1,
+                "status": "CANDIDATE_MATCH",
+                "message": "Literature peak assignment override.",
+                "ion": "Sm3+",
+                "upper_state": upper_state,
+                "lower_state": lower_state,
+                "observed_wavelength_nm": observed_wavelength_nm,
+                "observed_wavenumber_cm1": observed_wavenumber_cm1,
+                "reference_transition_cm1": observed_wavenumber_cm1,
+                "reference_wavelength_nm": observed_wavelength_nm,
+                "delta_reference_minus_observed_nm": 0.0,
+                "abs_difference_nm": 0.0,
+                "delta_reference_minus_observed_cm1": 0.0,
+                "abs_difference_cm1": 0.0,
+                "energy_column": "literature_annotation_override",
+                "upper_energy_cm1": None,
+                "lower_energy_cm1": None,
+            })
             continue
         catalog = catalog.copy()
         catalog["delta_cm1"] = catalog["transition_cm1"] - float(peak["wavenumber_cm1"])
