@@ -1657,36 +1657,49 @@ def main():
         }
 
         .stButton > button {
-            background-color: var(--control-accent);
+            background: linear-gradient(105deg, #0f766e 0%, #0d9488 58%, #14b8a6 100%);
             border: 1px solid var(--control-accent);
-            border-radius: 0.5rem;
+            border-radius: 0.68rem;
             color: #ffffff;
-            font-weight: 600;
-            min-height: 2.6rem;
-            transition: background-color 120ms ease, border-color 120ms ease;
+            font-size: 1.35rem;
+            font-weight: 750;
+            letter-spacing: 0.015em;
+            min-height: 3.15rem;
+            padding: 0.55rem 1.15rem;
+            box-shadow: 0 8px 20px rgb(15 118 110 / 24%);
+            transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
         }
 
         .stButton > button:hover {
-            background-color: var(--control-accent-hover);
+            background: linear-gradient(105deg, #115e59 0%, #0f766e 58%, #0d9488 100%);
             border-color: var(--control-accent-hover);
             color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 11px 24px rgb(15 118 110 / 32%);
         }
 
         .stDownloadButton > button,
         [data-testid="stFileUploader"] button {
-            background-color: var(--control-tint);
-            border: 1px solid var(--control-accent);
-            border-radius: 0.5rem;
+            background: linear-gradient(105deg, #ffffff 0%, #effcf8 100%);
+            border: 1.5px solid var(--control-accent);
+            border-radius: 0.68rem;
             color: var(--control-ink);
-            font-weight: 600;
-            min-height: 2.6rem;
+            font-size: 1.35rem;
+            font-weight: 750;
+            letter-spacing: 0.012em;
+            min-height: 3.15rem;
+            padding: 0.55rem 1.15rem;
+            box-shadow: 0 7px 18px rgb(15 118 110 / 16%);
+            transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
         }
 
         .stDownloadButton > button:hover,
         [data-testid="stFileUploader"] button:hover {
-            background-color: #ccfbf1;
+            background: #ccfbf1;
             border-color: var(--control-accent-hover);
             color: var(--control-ink);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgb(15 118 110 / 24%);
         }
 
         .st-key-publication_ready_plot_download button,
@@ -1710,7 +1723,7 @@ def main():
             border: 1px solid #6366f1;
             border-radius: 0.65rem;
             color: #ffffff;
-            font-size: 1.02rem;
+            font-size: 1.35rem;
             font-weight: 750;
             box-shadow: 0 8px 18px rgb(99 102 241 / 24%);
         }
@@ -2057,7 +2070,7 @@ def main():
         [data-testid="stButton"] button,
         [data-testid="stDownloadButton"] button,
         [data-testid="stFileUploader"] button {
-            font-size: 1.15rem;
+            font-size: 1.35rem;
         }
 
         .jo-section-heading {
@@ -2160,6 +2173,40 @@ def main():
 
         [data-testid="stMain"] [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
             padding: 0.85rem 1rem 1.1rem;
+        }
+
+        .st-key-jo_all_parameters [data-testid="stExpander"] {
+            border: 1px solid rgb(124 58 237 / 38%);
+            border-left: 0.48rem solid #7c3aed;
+            border-radius: 0.9rem;
+            background: #faf5ff;
+            box-shadow:
+                0 14px 32px rgb(124 58 237 / 16%),
+                0 3px 10px rgb(51 65 85 / 10%);
+        }
+
+        .st-key-jo_all_parameters [data-testid="stExpander"] summary {
+            min-height: 4.15rem;
+            align-items: center;
+            padding: 0.85rem 1.25rem;
+            color: #4c1d95;
+            background:
+                radial-gradient(circle at 92% 20%, rgb(196 181 253 / 38%), transparent 13rem),
+                linear-gradient(110deg, #faf5ff 0%, #ede9fe 58%, #ddd6fe 100%);
+            box-shadow: inset 0 -1px rgb(124 58 237 / 18%);
+        }
+
+        .st-key-jo_all_parameters [data-testid="stExpander"] summary p {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.48rem;
+            font-weight: 780;
+            line-height: 1.16;
+            letter-spacing: -0.012em;
+            text-shadow: 0 2px 10px rgb(124 58 237 / 14%);
+        }
+
+        .st-key-jo_all_parameters [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+            background: linear-gradient(145deg, #fdfcff 0%, #f3efff 100%);
         }
 
         [data-testid="stMain"] [data-testid="stDataFrame"],
@@ -2456,13 +2503,32 @@ def main():
         }
 
         .st-key-absolute_xeol_section [data-testid="stExpander"] {
-            border-color: #6366f1;
+            border: 1px solid rgb(79 70 229 / 38%);
+            border-left: 0.48rem solid #4f46e5;
             background: #eef2ff;
+            box-shadow:
+                0 16px 36px rgb(79 70 229 / 18%),
+                0 3px 10px rgb(51 65 85 / 10%);
         }
 
         .st-key-absolute_xeol_section [data-testid="stExpander"] summary {
+            min-height: 4.65rem;
+            align-items: center;
+            padding: 1rem 1.35rem;
             color: #312e81;
-            background: linear-gradient(105deg, #e0e7ff 0%, #c7d2fe 100%);
+            background:
+                radial-gradient(circle at 92% 20%, rgb(129 140 248 / 32%), transparent 13rem),
+                linear-gradient(110deg, #f5f3ff 0%, #e0e7ff 58%, #c7d2fe 100%);
+            box-shadow: inset 0 -1px rgb(79 70 229 / 18%);
+        }
+
+        .st-key-absolute_xeol_section [data-testid="stExpander"] summary p {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.68rem;
+            font-weight: 780;
+            line-height: 1.16;
+            letter-spacing: -0.018em;
+            text-shadow: 0 2px 10px rgb(79 70 229 / 16%);
         }
 
         .st-key-absolute_xeol_section [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
@@ -3467,7 +3533,10 @@ def main():
             f"{jo_results['eta_percent']:.10g}%",
         )
 
-        with st.expander("View all parameters calculated by the JO theory"):
+        with st.expander(
+            "View all parameters calculated by the JO theory",
+            key="jo_all_parameters",
+        ):
             result_names = {
                 "sigma01_cm^-1": "σ(⁵D₀→⁷F₁) (cm⁻¹)",
                 "sigma02_cm^-1": "σ(⁵D₀→⁷F₂) (cm⁻¹)",
