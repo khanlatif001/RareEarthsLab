@@ -2423,13 +2423,32 @@ def main():
         }
 
         .st-key-relative_xeol_section [data-testid="stExpander"] {
-            border-color: #43a58f;
+            border: 1px solid rgb(13 148 136 / 38%);
+            border-left: 0.48rem solid #0d9488;
             background: #edfaf6;
+            box-shadow:
+                0 16px 36px rgb(13 148 136 / 18%),
+                0 3px 10px rgb(51 65 85 / 10%);
         }
 
         .st-key-relative_xeol_section [data-testid="stExpander"] summary {
+            min-height: 4.65rem;
+            align-items: center;
+            padding: 1rem 1.35rem;
             color: #155847;
-            background: linear-gradient(105deg, #dff7ef 0%, #b8eadc 100%);
+            background:
+                radial-gradient(circle at 92% 20%, rgb(45 212 191 / 30%), transparent 13rem),
+                linear-gradient(110deg, #effcf8 0%, #ccfbf1 58%, #99f6e4 100%);
+            box-shadow: inset 0 -1px rgb(13 148 136 / 18%);
+        }
+
+        .st-key-relative_xeol_section [data-testid="stExpander"] summary p {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.68rem;
+            font-weight: 780;
+            line-height: 1.16;
+            letter-spacing: -0.018em;
+            text-shadow: 0 2px 10px rgb(13 148 136 / 16%);
         }
 
         .st-key-relative_xeol_section [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
