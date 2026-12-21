@@ -3735,11 +3735,19 @@ def main():
 
     absorption_ions = {"Sm3+", "Er3+", "Nd3+", "Dy3+", "Tb3+"}
     if uploaded_file is not None and ion_filter in absorption_ions:
+        superscript_ions = {
+            "Sm3+": "Sm³⁺",
+            "Er3+": "Er³⁺",
+            "Nd3+": "Nd³⁺",
+            "Dy3+": "Dy³⁺",
+            "Tb3+": "Tb³⁺",
+        }
+        display_ion = superscript_ions[ion_filter]
         st.markdown(
             '<div class="jo-main-heading jo-main-heading-results">'
             '<span class="jo-main-heading-kicker">Absorption-based method</span>'
             '<div class="jo-main-heading-title">'
-            f"Judd–Ofelt parameters ({ion_filter})"
+            f"Judd–Ofelt parameters ({display_ion})"
             "</div></div>",
             unsafe_allow_html=True,
         )
@@ -3798,10 +3806,10 @@ def main():
 
         default_transitions = pd.DataFrame({
             "Transition": [
-                f"{ion_filter} transition 1",
-                f"{ion_filter} transition 2",
-                f"{ion_filter} transition 3",
-                f"{ion_filter} transition 4",
+                f"{display_ion} transition 1",
+                f"{display_ion} transition 2",
+                f"{display_ion} transition 3",
+                f"{display_ion} transition 4",
             ],
             "Band lower (nm)": [400.0, 500.0, 600.0, 700.0],
             "Band upper (nm)": [410.0, 510.0, 610.0, 710.0],
