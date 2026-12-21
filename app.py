@@ -1972,12 +1972,29 @@ def main():
         [data-testid="stSidebar"] [data-testid="stCheckbox"] label,
         [data-testid="stSidebar"] [data-testid="stToggle"] label,
         [data-testid="stSidebar"] [data-testid="stRadio"] label {
-            font-size: 1.02rem;
-            line-height: 1.35;
+            font-size: 1.18rem;
+            line-height: 1.4;
         }
 
         [data-testid="stSidebar"] [data-testid="stWidgetLabel"] {
             margin-bottom: 0.28rem;
+        }
+
+        [data-testid="stSidebar"] [data-baseweb="select"] div,
+        [data-testid="stSidebar"] [data-baseweb="select"] span,
+        [data-testid="stSidebar"] [data-baseweb="input"] input,
+        [data-testid="stSidebar"] [data-testid="stNumberInput"] input,
+        [data-testid="stSidebar"] [data-testid="stTextInput"] input,
+        [data-testid="stSidebar"] [role="option"] {
+            font-size: 1.18rem !important;
+        }
+
+        [data-testid="stSidebar"] [data-baseweb="select"] [aria-selected="true"] {
+            font-size: 1.18rem !important;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] {
+            font-size: 1.12rem;
         }
 
         [data-testid="stSidebar"] [data-baseweb="select"] {
@@ -1997,7 +2014,7 @@ def main():
         [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] p {
             color: #1e3a8a;
             font-family: Georgia, "Times New Roman", serif;
-            font-size: 1.18rem;
+            font-size: 1.28rem;
             font-weight: 800;
             letter-spacing: 0.008em;
         }
