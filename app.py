@@ -2065,6 +2065,53 @@ def main():
             letter-spacing: 0.025em;
         }
 
+        .jo-main-heading {
+            position: relative;
+            margin: 1.35rem 0 0.8rem;
+            overflow: hidden;
+            padding: 1.05rem 1.25rem 0.95rem;
+            border: 1px solid rgb(20 184 166 / 28%);
+            border-left: 0.42rem solid #0f766e;
+            border-radius: 0.85rem;
+            background:
+                radial-gradient(circle at 95% 15%, rgb(45 212 191 / 18%), transparent 12rem),
+                linear-gradient(110deg, #ffffff 0%, #effcf8 68%, #dff7f2 100%);
+            box-shadow: 0 10px 28px rgb(15 118 110 / 13%);
+        }
+
+        .jo-main-heading-results {
+            border-color: rgb(99 102 241 / 30%);
+            border-left-color: #4f46e5;
+            background:
+                radial-gradient(circle at 95% 15%, rgb(129 140 248 / 20%), transparent 12rem),
+                linear-gradient(110deg, #ffffff 0%, #f2f4ff 68%, #e7e9ff 100%);
+            box-shadow: 0 10px 28px rgb(79 70 229 / 14%);
+        }
+
+        .jo-main-heading-kicker {
+            display: block;
+            margin-bottom: 0.18rem;
+            color: #0f766e;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .jo-main-heading-results .jo-main-heading-kicker {
+            color: #4f46e5;
+        }
+
+        .jo-main-heading-title {
+            color: #17324d;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.72rem;
+            font-weight: 780;
+            line-height: 1.18;
+            letter-spacing: -0.018em;
+            text-shadow: 0 2px 12px rgb(15 118 110 / 10%);
+        }
+
         .jo-heading-wavelength {
             border-left-color: #7c3aed;
             color: #5b21b6;
@@ -3228,7 +3275,14 @@ def main():
 
     show_judd_ofelt = uploaded_file is not None and ion_filter == "Eu3+"
     if show_judd_ofelt:
-        st.subheader("Judd–Ofelt parameters (Eu³⁺)")
+        st.markdown(
+            '<div class="jo-main-heading jo-main-heading-inputs">'
+            '<span class="jo-main-heading-kicker">Eu³⁺ spectroscopy</span>'
+            '<div class="jo-main-heading-title">'
+            "Judd–Ofelt parameters (Eu³⁺)"
+            "</div></div>",
+            unsafe_allow_html=True,
+        )
         st.write(
             "Edit the transition wavelengths, integrated peak areas, refractive "
             "index, and lifetime below. The fields start with the supplied default "
@@ -3348,7 +3402,14 @@ def main():
             tau_s=lifetime_s,
         )
         jo_results = calculate_judd_ofelt(jo_inputs)
-        st.subheader("Result of calculated Judd-Ofelt (JO) parameters")
+        st.markdown(
+            '<div class="jo-main-heading jo-main-heading-results">'
+            '<span class="jo-main-heading-kicker">Calculated output</span>'
+            '<div class="jo-main-heading-title">'
+            "Result of calculated Judd-Ofelt (JO) parameters"
+            "</div></div>",
+            unsafe_allow_html=True,
+        )
         result_columns = st.columns(4)
         for column, label, scaled_key, raw_key in (
             (result_columns[0], "Ω₂ × 10²⁰", "rho2", "Omega2"),
