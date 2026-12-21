@@ -2390,13 +2390,32 @@ def main():
         }
 
         .st-key-cie_section [data-testid="stExpander"] {
-            border-color: #62a7d8;
+            border: 1px solid rgb(37 99 235 / 35%);
+            border-left: 0.48rem solid #2563eb;
             background: #edf7ff;
+            box-shadow:
+                0 16px 36px rgb(37 99 235 / 18%),
+                0 3px 10px rgb(51 65 85 / 10%);
         }
 
         .st-key-cie_section [data-testid="stExpander"] summary {
-            color: #143a63;
-            background: linear-gradient(105deg, #dbeeff 0%, #beddf7 100%);
+            min-height: 4.65rem;
+            align-items: center;
+            padding: 1rem 1.35rem;
+            color: #123b67;
+            background:
+                radial-gradient(circle at 92% 20%, rgb(96 165 250 / 32%), transparent 13rem),
+                linear-gradient(110deg, #eff7ff 0%, #dbeafe 58%, #bfdbfe 100%);
+            box-shadow: inset 0 -1px rgb(37 99 235 / 18%);
+        }
+
+        .st-key-cie_section [data-testid="stExpander"] summary p {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.68rem;
+            font-weight: 780;
+            line-height: 1.16;
+            letter-spacing: -0.018em;
+            text-shadow: 0 2px 10px rgb(37 99 235 / 16%);
         }
 
         .st-key-cie_section [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
