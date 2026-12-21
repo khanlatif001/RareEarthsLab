@@ -2054,6 +2054,12 @@ def main():
             white-space: nowrap;
         }
 
+        [data-testid="stButton"] button,
+        [data-testid="stDownloadButton"] button,
+        [data-testid="stFileUploader"] button {
+            font-size: 1.15rem;
+        }
+
         .jo-section-heading {
             margin: 0.75rem 0 0.45rem;
             padding: 0.32rem 0.6rem;
