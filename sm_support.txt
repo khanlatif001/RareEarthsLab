@@ -1,0 +1,432 @@
+Journal of Alloys and Compounds 520 (2012) 262– 265
+Contents lists available at SciVerse ScienceDirect
+Journal of Alloys and Compounds
+j our na l ho me p ag e: www.elsevier.com/locate/jallcom
+Judd–Ofelt analysis of spectroscopic properties of Sm3+ ions in K2YF5 crystal
+Phan Van Doa,Vu Phi Tuyenb,Vu Xuan Quangb, Nguyen Trong Thanhb, Vu Thi Thai Hab,
+Nicholas M. Khaidukovc, Yong-Ill Leed, B.T. Huyd,∗
+a Water Resources University, Hanoi, Viet Nam
+b Institute of Materials Science, Vietnam Academy of Science and Technology, Hanoi, Viet Nam
+c Kurnakov Institute of General and Inorganic Chemistry, Moscow, Russia
+d Department of Chemistry, Changwon National University, Changwon 641 773, South Korea
+a r t i c l e i n f o
+Article history:
+Received
+ 13 December 2011
+Received
+ in revised form 3 January 2012
+Accepted
+ 5 January 2012
+Available online 14 January 2012
+Keywords:
+Rare
+ earth alloys and compounds
+Crystal
+ growth
+Crystal
+ and ligand ﬁelds
+Optical
+ spectroscopy
+a b s t r a c t
+K2YF5 crystals doped Sm3+ ions were synthesized under hydrothermal condition. The absorption, lumi-
+nescence
+ spectra, and lifetimes of K2YF5:Sm3+ were measured at room temperature. The results were
+analyzed
+ using Judd–Ofelt (JO) theory giving the values of three ˝2, ˝4, and ˝6 intensity parameters.
+Using
+ these JO parameters as well as from the emission, various radiative parameters such as transi-
+tion
+ probabilities (AR), radiative lifetime (/DC3R), calculated branching ratios (ˇR), measured branching ratios
+(ˇmes), and stimulated emission cross-sections (/ESC/H9261p) have been calculated for 4G5/2 excited level.
+Crown Copyright ©  2012 Published by Elsevier B.V. All rights reserved.
+1. Introduction
+Spectroscopic investigations of rare earth (RE) doped glasses
+provide valuable information that includes energy level struc-
+ture, radiative properties, stimulated emission cross-sections,
+etc. These insights play a key role to improve the existing or
+to develop new optical devices, such as lasers, light convert-
+ers, sensors, hole burning high-density memories, optical ﬁbers,
+and ampliﬁers. K2LnF5 (Ln = rare earth) crystals doped with rare
+earth ions are important materials for optical applications such
+as optical ampliﬁers and solid-state lasers [1] and especially
+they are a high energy dosimeter materials of great promise
+[2–5]. Recently there are many reports on optical properties of
+the materials, such as the K2YF5:Nd3+, K2YF5:Pr3+, K2YF5:Tm3+,
+K2GdF5:Tb3+, and K2GdF5:Dy3+ crystals [1–3,5–7]. The authors
+have investigated the optical properties of these materials by
+using optically stimulated luminescence (OSL) [8], thermolumines-
+cence [9], frequency upconversion ﬂuorescence [3], site-selective
+laser-excitation spectroscopy [10]. It is noted that K2YF5 phases
+crystallize in orthorhombic system, each Y3+ ion is surrounded by
+seven ﬂuoride ions forming a C2v local point symmetry. The YF7
+polyhedral form chains parallel to the c-axis of the structure [4,7].
+Samarium is one of the most popular rare earth elements, which is
+∗ Corresponding author.
+E-mail
+ address: buithehuy.nt@gmail.com (B.T. Huy).
+used extensively in optical devices; its 4f5 electron conﬁguration
+usually exists in triply ionized (Sm3+). Several authors have stud-
+ied its spectra in various matrices [11–14] but to our understanding
+there has been no report on the optical spectra of Sm3+ doped in
+K2YF5 crystal.
+The Judd–Ofelt (JO) theory was shown to be useful to character-
+ize radioactive transitions for RE-doped solids, as well as aqueous
+solutions, and to estimate the intensities of the transitions for rare-
+earth ions [15–22]. This theory deﬁnes a set of three intensity
+parameters, ˝/NAK (/NAK = 2, 4, 6), that are sensitive to the environment
+of the rare-earth ions.
+In this work, we have investigated optical properties of Sm3+
+ions-doped K2YF5 crystal. On the other hand, we also used the
+Judd–Ofelt theory to determine intensity parameters, radiative
+transition probabilities, branching ratios, and radiative lifetimes
+of 4G5/2 excited states with analyzing the absorption spectra of
+K2YF5:Sm3+ crystal at room temperature. In addition, we also deter-
+mined the stimulated emissions cross section for selected and
+brieﬂy discussed the potential application of K2YF5:Sm3+ as efﬁ-
+cient laser crystal.
+2. Experimental
+K2YF5 single crystals doped with 1.0 mol% of Sm3+ were obtained by hydrother-
+mal
+ synthesis at Kurnakov Institute of General and Inorganic Chemistry, Moscow,
+Russia.
+ The chemical interaction of the oxide mixture (1–x)Y2O3–xSm2O3 with
+aqueous
+ KF solutions was performed at a temperature of 750 K, a pressure of
+100–150
+ MPa, and a temperature gradient along the reactor body of up to 3 K cm−1.
+A
+ proper choice of reaction conditions has allowed to obtain K2YF5 single crystal
+0925-8388/$
+ – see front matter. Crown Copyright ©  2012 Published by Elsevier B.V. All rights reserved.
+doi:10.1016/j.jallcom.2012.01.037
+P. Van Do et al. / Journal of Alloys and Compounds 520 (2012) 262– 265 263
+[6]. The optical absorption spectra were recorded between 300 and 2000 nm using
+Jascco
+ V670 spectrometer. The photoluminescence (PL) spectra were recorded by
+Fluorolog-3
+ spectrophotometer, model FL3-22, Horiba Jobin Yvon. All the measure-
+ments
+ were carried out at room temperature.
+3. Theoretical outline
+3.1. Oscillator strengths and Judd–Ofelt analysis
+The oscillator strengths, fexp, of the absorption bands were
+determined experimentally using the following formula [23]:
+fexp = 4.318 × 10−9
+∫
+˛(/ETB)d/ETB (1)
+where
+ ˛ is molar extinction coefﬁcient at energy /ETB (cm−1). The
+˛(/ETB) values can be calculated from the absorbance A by using
+Lambert–Beer’s law
+A
+ = ˛(/ETB)Cd
+where
+ C is concentration [dim: L−3, units: mol−1], d is the optical
+path length [dim: L, units: cm].
+According to the JO theory [11,23], the electric dipole oscillator
+strength of a transition from the ground state to an excited state is
+given by
+fcal = 8/EM2mc/ETB 3h(2J + 1) ×
+(
+n2 + 2 )2
+9n
+∑
+/NAK=2,4,6
+˝/NAK
+⟨
+/TABJ
+‖‖U/NAK‖‖/TAB′J′⟩2 (2)
+where
+ n is the refractive index of the material, J is the total angular
+momentum of the ground state, ˝/H9261 are the JO intensity parame-
+ters, and
+‖‖U/NAK ‖‖2 are the squared doubly reduced matrix of the unit
+tensor operator of the rank /NAK = 2, 4, 6 are calculated from interme-
+diate coupling approximation for a transition
+⏐⏐ J ⟩ → ⏐⏐ ′J′⟩ . The
+oscillator strength of the various observed transitions is evaluated
+through Eqs. (1) and (2). A least squares ﬁtting approach is then
+used for Eq. (2) to determine ˝/H9261 parameters, which give the best
+ﬁt between experimental and calculated oscillator strengths.
+3.2. Radiative properties
+The JO parameters along with refractive index, n, are used to
+predict the radiative properties of excited states of Ln3+ ion. The
+radiative transition probability (AR) for
+⏐⏐ J ⟩ → ⏐⏐ ′J′⟩ transition can
+be calculated from Eq. (3) [11]:
+AR
+(
+ J,  ′J′) = 64/EM4/ETB3
+3h (2J + 1)
+[
+n
+(
+n2 + 2 )2
+9 Sed + n3Smd
+]
+(3)
+The
+ correction factors (n2 + 2)2/9n in Eq. (2) and n3 in Eq. (3)
+relate to the effect of the dielectric medium. The factor (n2 + 2)/9n
+represents the local ﬁeld correction for the ion in the host medium.
+The lanthanide ion in a dielectric medium not only feels the radi-
+ation ﬁeld of incident light, but also the ﬁeld from the dipoles in
+the medium. The total ﬁeld consisting of the electric ﬁeld E of the
+incident light (electric ﬁeld in the vacuum) and the electric ﬁeld of
+the dipoles is called the effective ﬁeld Eeff. The square of the matrix
+element in the electric dipole operator has to be multiplied by a fac-
+tor (Eeff/E)2. In the ﬁrst approximation (Eeff/E)2 = (n2 + 2)2/9n. This
+factor is the Lorentz local ﬁeld correction and accounts for elec-
+tric dipole correction. Similarly the correction factor for emission
+spectra corresponding to the magnetic dipole transition is n3.
+Sed = e2
+∑
+/NAK=2,4,6
+˝/NAK
+⏐⏐⟨ /TABJ ‖‖U/NAK‖‖/TAB′J′⟩⏐⏐2 (4)
+Table 1
+Energy
+ transitions (E), bonding parameters (ı), the experimental (fexp) and calcu-
+lated
+ (fcal) oscillator strengths for K2YF5:Sm3+ crystal.
+Transition
+6H5/2→
+Eexp (cm−1) Eaquo (cm−1) fexp (×10−6) fcal (×10−6)
+H15/2 6514 6508 0.46 0.02
+6F3/2 6761 6641 1.00 0.96
+6F5/2 7358 7100 1.13 1.78
+6F7/2 8149 8100 2.03 2.77
+6F9/2 9276 9200 2.70 1.79
+6F11/2 9990 10,050 1.03 0.27
+4I11/2 21,052 21,100 1.22 0.12
+4I13/2 21,413 21,600 1.05 0.44
+4I15/2 22,950 22,966 2.21 0.23
+6P5/2 23,923 24,050 2.59 0.53
+6P3/2 24,938 24,950 4.60 3.63
+¯ˇ = 1.0053, ı = −0.53 rms = 1.33 × 10−6
+Smd = (e2h2/16/EM2m2c2) ⏐⏐⟨ /TABJ ⏐⏐L + 2S ⏐⏐/TAB′J′⟩⏐⏐2 (5)
+where Sed and Smd are the electric and magnetic dipole line
+strengths, the Smd values do not depend on the host material. The
+total radiative transition probability (AT), the radiative lifetime (/FSR),
+and branching ratio (ˇR) of an excited state are given by
+AT( , J) =
+∑
+ ′J′
+A( J,  ′J′) (6)
+/FSR( J) =
+[
+AT( J)
+]−1
+(7)
+ˇR( J →  ′J′) = A( J →  ′J′) AT( J) (8)
+The
+ branching ratio can be used to predict the relative inten-
+sities of all emission lines originating from a given excited state.
+The experimental branching ratios can be found from the relative
+areas of the emission bands. The stimulated emission cross section
+/ESC(/NAKP) is related to the radiative transition probability (A) and can
+be expressed as
+/ESC(/NAKP) =
+(
+/NAK4 P
+8/EMcn2/Delta1/NAKeff
+)
+A( J,  ′J′) (9)
+where
+ /NAKP is the transition peak wavelength and /Delta1/NAKeff is its effective
+linewidth found by dividing the area of the emission band by its
+average height.
+4. Results and discussion
+4.1. Absorption spectrum
+The absorption spectra of K2YF5 crystal doped with 1.0 mol% of
+Sm3+ ions are shown in Fig. 1a for the regions 380–500 nm and
+Fig. 1b for the regions 900–1600 nm. All the absorption bands orig-
+inate from the ground state, 6H5/2. The band positions along with
+assignments for K2YF5:Sm3+crystal are shown in Table 1, which are
+also compared with Sm3+-diluted acid solution (aqua-ion) system
+[24].
+4.2. Nephelauxetic effect – Bonding parameter
+The bonding parameter (ı) is deﬁned as ı =
+[(
+1 − ¯ˇ ) / ¯ˇ ] × 100
+[10], where ¯ˇ = ( ∑ ˇ)/n and ˇ (nephelauxetic ratio) = /ETBc//ETBa, /ETBc and
+/ETBa are energies of the corresponding transitions in the complex and
+aqua-ion [11], respectively, and n refers to the number of levels that
+are used to compute ¯ˇ values. The bonding parameter depends on
+the environmental ﬁeld; ı can be received the positive or negative
+value indicating covalent or ionic bonding. In our sample, the values
+of ˇ and ı bonding parameter are 1.0053, −0.53, respectively. Thus,
+264 P. Van Do et al. / Journal of Alloys and Compounds 520 (2012) 262– 265
+Fig. 1. The absorption spectrum of K2YF5:Sm3+ crystal in range 380–500 nm (a) and
+900–1600 nm (b).
+in this case the bonding of Sm3+ ions with the local host is ionic
+bonding.
+4.3. Oscillator strengths, JO parameters
+From
+ the absorption spectra of the K2YF5:Sm3+ crystal, the
+experimental (fexp) and calculated (fcal) oscillator strengths were
+determined using Eqs. (1) and (2) and the results are presented in
+Table 1. The JO parameters have been calculated by using the oscil-
+lator strengths of observed absorption bands and doubly reduced
+matrix elements by least square ﬁt approximation. These reduced
+matrix elements did not depend on host matrix as noticed from
+earlier studies [24,25].
+Table 2 displays the ˝ values of our sample in comparison with
+different matrix [11–14]. The ˝2 value of our crystal is smaller
+than that of the different hosts. The characteristic feature of the
+˝2 is that it is sensitive to the local environment of the RE ions
+and is often related with the asymmetry of the coordination struc-
+ture, polarizability of ligand ions or molecules, and bonding nature
+[26]. The ˝2 parameter in K2YF5:Sm3+ crystal is smaller than that
+of other hosts that can be attributed to higher symmetry of the
+coordination structure surrounding the RE ion. In addition, the
+presence of the F−1 ions plays the important role for the reduction
+of ˝2 value. It is well known, the ﬂuorine ions have the highest
+Table 2
+The
+ JO parameters for Sm3+ doped various hosts.
+Host matrix ˝2
+(×10−20 cm2)
+˝4
+(×10−20 cm2)
+˝6
+(×10−20 cm2)
+Refs.
+K2YF5 0.38 3.55 2.18 Present
+59.50
+ Li2CO3–39.5
+H2BO3
+6.99 12.00 8.47 [11]
+Li2O–BaO–La2O3–
+B2O3
+6.81 4.43 2.58 [12]
+49.50 Li2CO3–49.5
+H2BO3
+6.21 9.68 7.16 [11]
+39.50 Li2CO3–59.5
+H2BO3
+4.71 10.33 6.50 [11]
+H2BO3–LiF 2.34 7.54 5.40 [11]
+P2O5–K2O–KF–BaO
+–Al2O3
+1.50 3.75 1.89 [14]
+PbO–PbF2 1.16 2.60 1.40 [13]
+electronegativity (∼4) in comparison with the other anion ions,
+therefore the RE-F bonds have the smaller covalency bond than
+other RE-anion bonds. This is the main reason for the reduction of
+the ˝2 values in the ﬂuoride compounds.
+4.4.
+ Fluorescence properties
+Fig. 2 displays the emission spectra of K2YF5:Sm3+ crystal at
+excitation wavelength of 385 nm of Xenon lamp source. It exhibits
+four emission bands at 561, 597, 640, and 705 nm which are
+assigned to 4G5/2 → 6H5/2, 6H7/2, 6H9/2, and 6H11/2 transitions,
+respectively. The radiative transition rates (AR), radiative lifetime
+(/FSR), stimulated emission cross section /ESC(/NAKP), branching ratios (ˇR),
+and measured ratios (ˇmes) were determined for the 4G5/2 by using
+Eq. (3), (7), (9), and (8), as displayed in Table 3.
+From the values of radiative transition probabilities in Table 3,
+it is noted that 4G5/2 → 6H7/2 transition has the highest radiative
+transition rate in comparison with the other transitions. Hence
+this transition is very useful for laser emission. In general, the
+luminescence branching ratio is a critical parameter to the laser
+designer, because it characterizes the possibility of attaining stim-
+ulated emission from any speciﬁc transition. In this work, the
+predicted branching ratio of 4G5/2 → 6H7/2 transition gets a maxi-
+mum value and be 50.6% whereas the measured ratio is 56.5%. Thus
+Fig. 2. The emission spectrum of Sm3+:K2YF5 crystal.
+P. Van Do et al. / Journal of Alloys and Compounds 520 (2012) 262– 265 265
+Table 3
+Predict
+ the radiative transition rates, branching ratios and radiative lifetime of 4G5/2 level.
+Transition 4G5/2→ E (cm−1) AR ˇR (%) ˇmes (%) /ESC(/NAKP) (10−22 cm2) /FSR (ms)
+6F11/2 6851 0.20 0.10 – – 5.18
+6F9/2 8350 0.54 0.27 – –
+6F172 9637 2.45 1.27 – –
+6F5/2 10,493 4.43 2.30 – –
+6F3/2 11,016 0.43 0.22 ––
+6H15/2 11,091 0.25 0.13 – –
+6F1/2 11,203 0.22 0.11 – –
+6H13/2 12,578 3.87 2.01 – –
+6H11/2 14,025 27.30 14.10 6.71 0.19
+6H9/2 15,480 50.50 26.20 18.39 0.41
+6H7/2 16,667 97.60 50.60 56.48 0.64
+6H5/2 17,762 5.31  2.75 18.42 0.03
+there is a good agreement between experimental and calculated
+branching ratios.
+Further, the large value of branching ratio suggests that
+this transition can give rise to lasing action. The stimulated
+emission cross-section /ESC(/NAKP) is an important parameter and
+its value signiﬁes rate of energy extraction from the lasing
+material. The values of /ESC(/NAKP) for 4G5/2 emission transition
+are in the order of 4G5/2 → 6H7/2 > 6H9/2 > 6H5/2 > 6H11/2. It is
+found that 4G5/2 → 6H7/2 transition exhibits maximum /ESC(/NAKP)
+(0.64 × 10−22 cm2), these results are in agreement with previ-
+ous reports [12–14]. The measured and calculated lifetimes of
+4G5/2 level are 4.85 ms and 5.18 ms, respectively. The discrep-
+ancy between the measured and calculated lifetimes may be
+due to the additional non-radiative and energy transfer through
+cross-relaxation.
+5. Conclusions
+The present study yields a detailed picture of the spectral
+characteristics of Sm3+ ions in K2YF5 crystal. The experimental
+and calculated oscillator strengths of absorption transitions of
+K2YF5:Sm3+ were determined. By using JO theory, we determined
+the intensity parameters (˝/H9261) and predicted radiative lifetime (/DC3R),
+branching ratios (ˇR). These predicted values are in good agree-
+ment with experimental values. The negative value of bonding
+parameter ı and the small value of intensity parameter ˝2 show
+that the bonding of Sm3+ ions with the local host is ionic bond-
+ing and the coordination structure surrounding the RE ion has high
+symmetry.
+Acknowledgment
+The authors gratefully acknowledge support for this research
+from Vietnam’s National Foundation and for Science and Technol-
+ogy Development (NAFOSTED) with project code 103.06-2011.58.
+References
+[1] D. Wang, Y. Guo, Q. Wang, Z. Chang, J. Liu, J. Luo, J. Alloys Compd. 474 (2009)
+23–25.
+[2] N. Kristianpoller, D. Weiss, N. Khaidukov, V. Makhov, R. Chen, Radiat. Meas. 43
+(2007) 245–248.
+[3] D. Wang, Y. Min, S. Xia, V.N. Makhov, N.M. Khaidukov, J.C. Krupa, J. Alloys
+Compd. 361 (2003) 294–298.
+[4] E.C.
+ Silva, N.M. Khaidukov, M.S. Nogueira, L.O. Faria, Radiat. Meas. 42 (2007)
+311–315.
+[5] H.K. Hanh, N.M. Khaidukov, V.N. Makhov, V.X. Quang, N.T. Thanh, V.P. Tuyen,
+Nucl. Instrum. Methods Phys. Res. B 268 (2010) 3344–3350.
+[6] M. Yin, Y. Li, N. Dong, V.N. Makhov, N.M. Khaidukov, J.C. Krupa, J. Alloys Compd.
+353 (2003) 95–101.
+[7] M.A. Dubinskii, N.M. Khaidukov, I.G. Garipov, L.N. Dem’Yanets, A.K. Naumov,
+V.V. Semashko, V.A. Malyusov, J. Mod. Opt. 37 (1990) 1355–1360.
+[8] J. Marcazzó, E. Cruz-Zaragoza, V. Xuan Quang, N.M. Khaidukov, M. Santiago, J.
+Lumin. 131 (2011) 2711–2715.
+[9] J. Marcazzo, M. Santiago, E. Caselli, N. Nariyama, N.M. Khaidukov, Opt. Mater.
+26 (2004) 65–70.
+[10] K.H. Jang, E.S. Kim, L. Shi, N.M. Khaidukov, H.J. Seo, Opt. Mater. 31 (2009)
+1819–1821.
+[11] C.K. Jayasankar, P. Babu, J. Alloys Compd. 307 (2000) 82–95.
+[12] H. Lin, D. Yang, G. Liu, T. Ma, B. Zhai, Q. An, J. Yu, X. Wang, X. Liu, E. Yue-Bun
+Pun, J. Lumin. 113 (2005) 121–128.
+[13] P. Nachimuthu, R. Jagannathan, V. Nirmal Kumar, D. Narayana Rao, J. Non-Cryst.
+Solids 217 (1997) 215–223.
+[14] T. Suhasini, J. Suresh Kumar, T. Sasikala, K. Jang, H.S. Lee, M. Jayasimhadri, J.H.
+Jeong, S.S. Yi, L. Rama Moorthy, Opt. Mater. 31 (2009) 1167–1172.
+[15] P.A.
+ Azeem, S. Balaji, R.R. Reddy, Spectrochim. Acta A 69 (2008) 183–188.
+[16] Q. Su, H. Liang, C. Li, H. He, Y. Lu, J. Li, Y. Tao, J. Lumin. 122–123 (2007) 927–930.
+[17] K.S.V. Sudhakar, M. Srinivasa Reddy, L. Srinivasa Rao, N. Veeraiah, J. Lumin. 128
+(2008) 1791–1798.
+[18] B.T.
+ Huy, Min-Ho Seo, Jae-Min Lim, Yong-Ill Lee, N.T. Thanh, V.X. Quang, T.T.
+Hoai, N.A. Hong, J. Korean Phys. Soc. 59 (2011) 3300–3307.
+[19] A. Agarwal, I. Pal, S. Sanghi, M.P. Aggarwal, Opt. Mater. 32 (2009) 339–344.
+[20] H. Ahrens, M. Wollenhaupt, P. Fröbel, J. Lin, K. Bärner, G.S. Sun, R. Braunstein, J.
+Lumin. 82 (1999) 177–186.
+[21] P. Nˇemec, J. Jedelsk ´y, M. Frumar, J. Non-Cryst. Solids 326–327 (2003) 325–329.
+[22] V. Venkatramu, P. Babu, C.K. Jayasankar, T. Tröster, W. Sievers, G. Wortmann,
+Opt. Mater. 29 (2007) 1429–1439.
+[23] G.S. Ofelt, J. Chem. Phys. 37 (1962) 511–520.
+[24] W.T. Carnall, P.R. Fields, K. Rajnak, J. Chem. Phys. 49 (1968) 4424–4442.
+[25] W.T. Carnall, P.R. Fields, B.G. Wybourne, J. Chem. Phys. 42 (1965) 3797–3806.
+[26] R. Praveena, R. Vijaya, C.K. Jayasankar, Spectrochim. Acta A 70 (2008) 577–586.

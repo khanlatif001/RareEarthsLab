@@ -1,0 +1,718 @@
+Optical Materials 107 (2020) 110160
+0925-3467/© 2020 Elsevier B.V. All rights reserved.
+Optical properties and Judd–Ofelt analysis of Sm3þ ions in Sm2O2S: 
+Reddish-orange emission and thermal stability 
+R.V. Rodrigues a,b,*, Ł. Marciniak b, E.J.B. Muri c, P.C.M. Cruz d, R.C.S. Oliveira e, A.S. Borges f, L. 
+U. Khan a,g, A.A.L. Marins c, J.R. Matos a, W. Strȩk b 
+a Institute of Chemistry, University of S~ao Paulo, Av. LineuPrestes, 05508-000, S~ao Paulo, Brazil 
+b Institute of Low Temperature and Structure Research, Polish Academy of Sciences, Poland 
+c Department of Chemistry, Federal University of Espirito Santo, Av. Fernando Ferrari, 29075-910, Vitoria, Brazil 
+d Department of Physics, Federal University of Espirito Santo, Av. Fernando Ferrari, 29075-910, Vitoria, Brazil 
+e Federal Institute of Espirito Santo, Av. Filog^onio Peixoto, 29901-291, Linhares, Brazil 
+f Federal Institute of Espirito Santo, Av. Vit�oria, 29040-780, Vitoria, Brazil 
+g Synchrotron-light for Experimental Science and Applications in the Middle East (SESAME), P.O. Box 7 Allan, 19252, Jordan   
+ARTICLE INFO  
+Keywords: 
+Sm3þ
+Oxysulfide 
+Oxysulfate 
+Thermal stability 
+photoluminescence 
+Judd–Ofelt analysis 
+ABSTRACT  
+The thermal decomposition of hydrated samarium sulfate in CO and air atmosphere produced samarium oxy-
+sulfide (Sm2O2S) and oxysulfate (Sm2O2SO4), respectively, which were characterized by FTIR, Raman spec-
+troscopy, X-ray diffraction and scanning electron microscopy. An efficient reddish-orange emission was displayed 
+by the Sm2O2S under excitation at 466 nm (6H5/2 → 4I13/2), arising from the 4G5/2 → 6H5/2 (572 nm), 4G5/2 → 
+6H7/2 (604 nm), and 4G5/2 → 6H9/2 (653 nm) intraconfigurational transitions of the Sm3þ ion. The experimental 
+intensity parameters (Ω2, Ω4, and Ω6) and quantum efficiency (η) were calculated by applying Judd–Ofelt 
+approach to the 4f-4f intraconfigurational transitions of the Sm3þ ion. The thermal stability of the samarium 
+oxysulfide/oxysulfate was investigated systematically by TG/DTG analyses, suggesting the formation of trigonal 
+Sm2O2S at 1100 K and monochlinic crystalline phase for Sm2O2SO4 at 1300 K temperature. Based on these 
+spectroscopic results, it is suggested that the as prepared Sm2O2S can be promising reddish-orange-emitting 
+phosphor for UV based White light-emitting diodes.   
+1. Introduction 
+The rare earth ions display various advantages as opioelectronic and 
+photonic materials, principally related to their remarkable optical 
+properties due to the abundant energy levels structure in the 4f elec-
+tronic configuration. Notably, the potential incorporation of RE3þ ions 
+as active host in luminescent metal oxide glasses have been widely 
+studied and revealed diverse applications in solid-state laser, optical 
+fibers and amplifiers [1–3]. Recently, rare earth phosphor-converted 
+white light-emitting diodes have demonstrated considerable impor-
+tance as solid-state lighting source because of their higher luminous 
+efficiency, smaller volume and longer life time, accordingly, presenting 
+advantages over conventional fluorescent and incandescent lamps 
+[4–6]. Among various phosphors used in lighting devices, RE3þ oxy-
+sulfides have manifested efficient luminescence behavior, which made 
+them notable for application in solid state white light emitting diodes. 
+The Sm3þ oxides, chalcogenides and halides have been widely 
+applied as magnets, high-k dielectric systems, catalysts, energy mate-
+rials and phosphors [7–11]. The important spectroscopic feature of 
+Sm3þ materials is high absorption cross section of the 6H5/2 → 6F9/2 
+electronic transition, occurring in 1050–1150 nm spectral range that 
+facilitates the excitation of Sm3þ based phsosphor by one of the most 
+common YAG:Nd3þ (1064 nm) laser [4,8,10]. This made the samarium 
+compounds important candiates may be applied as laser stealth absor-
+bent against near-IR (1064 nm) laser. In addition, the RE3þ oxysulfides 
+behave as an effective cathodeluminescent, X-ray scintillating and 
+Uv-light exciting phospores, concurrently show considerable chemical 
+and thermal stability [4,11]. 
+The rare earth materials have been applied in commercially available 
+white light emitting diodes (WLEDs), such as blue BaMgAl10O7:Eu2þ
+[12], green Y2O2S:Tb3þ [13] and red Gd2O2S:Eu3þ [14] phosphors. 
+Nevertheless, the Y2O2S:Eu3þ has shown relatively lower efficiency 
+* Corresponding author. Institute of Chemistry, University of S~ao Paulo, Av. LineuPrestes, 05508-000, S~ao Paulo, Brazil. 
+E-mail addresses: rodv16429@usp.br, rodv16429@hotmail.com (R.V. Rodrigues).  
+Contents lists available at ScienceDirect 
+Optical Materials 
+journal homepage: http://www.elsevier.com/locate/optmat 
+https://doi.org/10.1016/j.optmat.2020.110160 
+Received 19 June 2020; Accepted 21 June 2020   
+Optical Materials 107 (2020) 110160
+2
+under excitation in near-UV region, accordingly, its is considered inap-
+propriate for application as a red phosphor in WLEDs [15]. Therefore, 
+excessive experimental works have been dedicated to the fabrication of 
+orange-red and red emitting materials, displaying high stability and 
+quatum efficiency under UV excitation. Sm3þ ion acts as an efficient 
+activator in various inorganic host matrices, and display remarkable 
+orange-red emission, owning to their 4f–4f intraconfigurational transi-
+tions, 4G5/2→6HJ/2 (J ¼ 5, 7 and 9) [4,5,16]. Consequently, the emission 
+spectra of Sm3þ phosphors usually exhibit three distinct emission lines 
+with the most intense one from the 4G5/2 → 6H7/2 transition, localized in 
+the red-orange spectral range (595–615 nm). 
+In this work the red-orange emitting Sm2O2S phosphor was prepared 
+from thermal decomposition of hydrated samarium sulfate under a 
+reducing CO atmosphere. Judd–Ofelt approach was applied to the 4f-4f 
+intraconfigurational transitions of Sm3þ ion, to explore the detail pho-
+toluminescence properties. Thermal stability, structure and morphology 
+of the Sm2O2S and Sm2O2SO4 materials were investigated by TG/DTG, 
+FTIR, Raman spectra, XRD patterns and SEM images, respectively. 
+2. Experimental 
+2.1. Synthesis 
+The Sm2O2S/Sm2O2SO4 (oxysulfide/oxysulfate) materials were 
+synthesized with the precursors based controlled atmosphere ceramic 
+method. The Sm2O3 (99.9%, Sigma-Aldrich) and H2SO4 (99.9%, Merck), 
+were used as starting materials. The aqueous solution of H2SO4 (2 mol 
+L/C0 1) were prepared in destilated water. Then Sm2O3 was slowly added 
+and the mixture was stirred at 373 K temperature. Upon complete dig-
+gestion, an additional small amount of oxide was added to ensure the 
+total consumption of the acid. The excess of oxide was removed by 
+filtration and the Sm2(SO4)3⋅7/2H2O was obtained by crystalization. 
+Thereafter, the obtained product was subjected to thermogravimetric 
+analysis using TGA 51H (Shimadzu) thermobalance at 10 K min/C0 1, 
+under two different gaseous conditions: a) CO reducing and b) air 
+oxidation atmospheres, using flow rate of 50 mL min/C0 1. The Sm2O2S 
+phosphor was isolated at 1100 K under a reducing atmosphere of CO and 
+Sm2O2SO4 at 1300 K temperature under an oxidizing air atmosphere, 
+from the TGA system. 
+2.2. Characterization 
+The FTIR absorption spectra of precursor (Sm2(SO4)3∙7/2H2O) and 
+their respective derived products of thermal decomposition (Sm2O2S 
+and Sm2O2SO4) were registered, using the KBr pellets technique from a 
+spectrometer (Jasco IR-700 and Prospect Midac), DTGs detector scan in 
+the spectral range of 350–4000 cm/C0 1. Raman spectra were obtained on a 
+WITec AFM Alpha300 confocal microscope with a laser source of λ ¼
+532 nm at 300 K. The X-ray Powder Diffraction (XRD) data of Sm2O2S 
+and Sm2O2SO4 were measured with a Bruker D8 discover, using bi- 
+dimensional detector VÅNTEC 500, Cu Kα1 radiation (λ: 1.5406 Å) 
+source, in the 2θ range of 10–80� and a scan rate of 0.01�. The lumi-
+nescence spectra of the red-orange emitting Sm2O2S was measured using 
+a SPEX FL212 Fluorolog-2 spectrofluorometer, equipped with a 450 W 
+Xenon lamp as an excitation source and two 0.22 m double grating SPEX 
+1680 monochromators for dispersing the radiation. The luminescence 
+decay curves were recorded with the SPEX 1934D phosphorimeter 
+accessory attached to a 150 W pulsed Xenon lamp. The entire lumi-
+nescence setup was fully controlled by a DM3000F spectroscopic com-
+puter program and the spectral intensities were automatically corrected 
+for the photomultiplier (PMT) response. The scanning electron micro-
+scopy (SEM) images were measured using 440 microscope (SEM Leo 
+Stereoscan) at 30,000 times magnification. 
+3. Results and discussion 
+The thermal decomposition of Sm2(SO4)3∙7/2H2O under dynamic 
+reducing CO atmosphere produces Sm2O2S as a thermally stable final 
+crystalline product at around 1100 K temperature, as manifested in the 
+TG/DTG curves (Fig. 1). The initial mass loss events in TG/DTG curves 
+are attributed to the dehydration of the compound with release of 7/2 
+mol of H2O molecules (%exp. ¼ 8.2 and %calc. ¼ 8.7) in the range of 
+303–700 K temperature (Table 1). However, the anhydrous Sm2(SO4)3 
+salt presents thermal stability till to 1000 K in reducing CO atmosphere, 
+and decomposes above 1000 up to 1100 K, producing Sm2O2S (%exp. ¼
+57.9; %calc. ¼ 56.2%) as a final product. This process caused the release 
+of SO2þ1/2O2 (%exp. ¼ 32,6; %calc. ¼ 29.5), and the CO atmosphere 
+facilitates the reduction of sulfate to oxysulfide. 
+On the other hand, the thermal decomposition of Sm2(SO4)3∙7/ 
+2H2O in air atmosphere leads to formation of the Sm2O2SO4 at 1300 K 
+(Fig. 1). TG/DTG curve of this materials exhibits the event of mass loss 
+occurred from 303 to 700 K, attributing to the dehydration of the 
+Sm2(SO4)3∙7/2H2O precursor (8.2%). The resulting anhydrous salt, 
+Sm2(SO4)3 presents considerable thermal stability up to ~1050 K, fol-
+lowed by decomposition to Sm2O2SO4 (66.3%) crystalline product. 
+Nevertheless, the experimental and calculated data obtained through 
+thermogravimetric analyses in air and CO atmospheres (Table 1) show 
+that the Sm2O2S phosphore was isolated relatively at lower temperature 
+than that of the Sm2O2SO4 (~200 K). This difference in temperature 
+may be related to the oxidation-reduction process occurs during the 
+formation of Sm2O2S. 
+FTIR spectroscopy was employed to confirm the final thermal 
+decomposition products of the Sm2(SO4)3∙7/2H2O precursor obtained 
+as a result of thermal treatment in two different reducing (CO) and air 
+atmospheres. The FTIR spectra (Fig. 2) show the distnict absorption 
+bands ascribed to the νS ¼ O stretching vibrations of the SO3 for the 
+Sm2(SO4)3∙7/2H2O and Sm2O2SO4 materials, which were not observ-
+able for the Sm2O2S, confirming the formation of this phosphor. The νS 
+¼ O triply degenerated modes produced three strong absorption bands 
+at 1067–1200 and 609-668 cm/C0 1. Whereas, the absorption band at 1007 
+cm/C0 1 is attributed to the nondegenerate νS-O mode. The FTIR is usually 
+inactive for the free SO4 2/C0 ion with the Td point group, therefore, a 
+lowering of symmetry is occurred from Td to C2v for the Sm2O2SO4 
+compound, consistent with the previously reported bridged bidentate- 
+type coordination of SO4 2/C0 [17]. Additionally, a strong absorption 
+band at ~1007 cm/C0 1 corresponds to the nondegenerate νS-O mode, 
+suggesting the presence of SO4 2/C0 species in oxysulfates [17,18]. 
+The Raman spectrum (Fig. 3) of Sm2O2SO4 shows four fundamental 
+modes (v1, v2, v3 and v4) corresponds to the SO4 2/C0 ion with the Td point 
+group, which are Raman active. Though, the infrared active modes are 
+only the ν3 and ν4, nevertheless, the inactive ones (v1 and v2) are also 
+appeared in the FTIR spectrum due to the presence of low symmetry site 
+in the oxysulfate structure. The triply degenerated ν3 and ν4 modes 
+presented three Raman peaks at 1161–1079 and 602–646 cm/C0 1. The 
+appearance of strong Raman peak at v1 ¼ 1006 cm/C0 1 and relatively 
+weaker ones at ν2 ¼ 491 and 462, ν4 ¼ 647 and 602 cm/C0 1, and ν3 ¼
+1161, 1140, 1107 and 1079 cm/C0 1, owing to the symmetry distortion. 
+The Sm–O fundamental modes were appeared at 421 and 334 cm/C0 1 for 
+the Sm2O2SO4 and at 407 cm/C0 1 for Sm2O2S phosphor. However, no v1, 
+v3, and v4 fundamental modes were observed for the Sm2O2S, suggesting 
+a lowering of symmetry from Td to C3v [14,19–21]. 
+The X-ray powder diffraction (XRD) patterns of the Sm2O2S phos-
+phor and Sm2O2SO4 (Fig. 4) show diffraction peaks that can be well 
+assigned to the trigonal Sm2O2S with P3mðD3 3dÞ space group (ICDD/PDF 
+27–0263) and monoclinic Sm2O2SO4 with C2/c space group (ICDD/PDF 
+41–0684) [11,21–24]. The crystal structure of Sm2O2SO4 shows the 
+unit-cell dimensions (or lattice constants) of a ¼ 1.37480 nm, b ¼
+0.41981 nm, c ¼ 0.81674 nm, and β ¼ 107.29�. Thus, the major 
+diffraction peaks were obseverd at 2θ: 30.05, 30.57, 31.01, 53.27, 54.07 
+R.V. Rodrigues et al.                                                                                                                                                                                                                           
+Optical Materials 107 (2020) 110160
+3
+and 55.04�, which were assigned to (202), (301), (11-2), (71-2), (114) 
+and (222) crystal planes, respectively. Whereas, for the Sm2O2S the 
+unit-cell dimensions are a ¼ b ¼ 0.3870 nm, c ¼ 0.663 nm, and β ¼
+87.78�, thereofer, the prominent diffraction peaks were observed at 2θ: 
+26.78, 30.00, 38.17, 40.09 and 49.24, assigned to the (101), (102), 
+(003), (111) and (200) respectively [22–24]. 
+The SEM images were used to characterize the relative morphology 
+and shape of the Sm2O2S and Sm2O2SO4 materials. The SEM images 
+(Fig. 5a) of Sm2O2S phosphor shows roughly hexagonal shape discs with 
+particles size distribution around 400–600 nm. Whereas, the Sm2O2SO4 
+(Fig. 5b) compound manifests the agglomerated particles with particle 
+size ~100–200 nm and mostly irregular morphology. 
+Fig. 1. TG/DTG curves of Sm2(SO4)3∙7/2H2O obtained by thermal decomposition at heating rate of 10K∙min/C0 1 at 1100 K under CO atmosphere and at 1300 K under 
+air atmosphere. 
+Table 1 
+Attribution of mass loss of Sm2(SO4)3∙7/2H2O obtained under reducing CO and 
+air atmospheres.  
+Atmosphere ΔT (K) Δm exp. 
+(%) 
+Δm calc. 
+(%) 
+Attribution of mass loss 
+CO 303–700 8.2 8.7 7/2 H2O 
+1000–1100 32.6 57.9 29.556.2 2SO3 þ 2O2 Product 
+Sm2O2S  
+air 303–700 8.2 8.7 7/2 H2O 
+1050–1300 24.5 66.3 24.7 66.1 2SO3 Product Sm2O2SO4   
+Fig. 2. FTIR spectra of Sm2(SO4)3∙7/2H2O, Sm2O2SO4 and Sm2O2S.  
+Fig. 3. The Raman spectra of Sm2O2SO4 and Sm2O2S at room temperature.  
+R.V. Rodrigues et al.                                                                                                                                                                                                                           
+Optical Materials 107 (2020) 110160
+4
+3.1. Photoluminescence properties 
+Fig. 6 shows the excitation spectrum of the pure Sm2O2S phosphor, 
+monitering emission at 604 nm from the 4G5/2 → 6H7/2 transition, which 
+displays the absorption lines in the range of 315–500 nm. Despite the 
+fact that this phosphor manifests various absorptions lines in the UV 
+spectral range, attributed to the transition from 6H5/2 to following 
+excited energy levels: 4G(2)7/2, 4D3/2, 6P7/2 þ 4D1/2, 6P5/2, 4L15/2,6P3/2 
+þ 4F7/2, 4F5/2, 4I13/2, and 4M15/2. However, the 4I13/2, was used as an 
+excitation transition for the Sm3þ ion emission, because of its higher 
+absorption cross section. Additionally, the absorption spectrum (Fig. 7) 
+of Sm2O2S phosphor also exhibits others absorption lines appread in 
+near-IR spectral range from 925 to 1800 nm, arising from the excitation 
+of fundamental level 6H5/2 to following excited energy states: 6F11/2 
+(980 nm), 6F9/2 (1100 nm), 6F7/2 (1239 nm), 6F5/2 (1365 nm), 6F3/2 
+(1463 nm) and 6F1/2 (1560 nm). The 6H5/2 → 6H15/2 transition was 
+observed at 1517 nm (Fig. 7). Nevertheless, the Sm2O2SO4 material did 
+not show any luminescence. 
+Fig. 8 shows the emission spectrum of the Sm2O2S phosphor 
+measured at room temperature in solid state, monitering excitation at 
+466 nm (6H5/2 → 4I13/2 transition). The emission spectrum displays 
+three distinct emission lines centered at 572, 604 and 654 nm, assigned 
+to the 4G5/2 → 6H5/2, 4G5/2 → 6H7/2 and 4G5/2 → 6H9/2 radiative tran-
+sitions of the Sm3þ ion, respectively. These emission lines are originated 
+from a preliminary population of the 4I13/2 excited level due to excita-
+tion at 466 nm in the 4f-4f inraconfigurational transition of Sm3þ, which 
+decays non-radiatively to the 4G5/2 and 4G(2)7/2 emitting levels (Fig. 9). 
+Then, undergoes radiative decay to the fundamental energy levels (6H5/ 
+2, 6H7/2 and 6H9/2), manifesting dominent reddish-orange emission. The 
+CIE chromaticity diagram also exhibits the reddish-orange color with x 
+¼ 0.575 and y ¼ 0.412 coordinates, as shown in Fig. 10. Generally, the 
+emission intensity of the 4G5/2 → 6H5/2 allowed transition is insensitive 
+to the host environment. Whereas, the hypersensitive 4G5/2 → 6H9/2 
+electric dipole transition is strongly affected by the chemical environ-
+ment arround the Sm3þ ion. Therefore, if the Sm3þ is occupied a non- 
+centro symmetric site with low symmetry, then the 4G5/2 → 6H9/2 
+transition usually exhibits higher emission intensity when compared to 
+that of the 4G5/2 → 6H5/2 one. However, for the Sm2O2S phosphor, the 
+Fig. 4. The XPD patterns of Sm2O2S and Sm2O2SO4 materials, obtained by thermal decomposition from Sm2(SO4)3∙7/2H2O. Reference patterns (JCPDSNo.27–0263 
+[24] and JCPDS No. 41–0684 [21]). 
+Fig. 5. SEM images of (a) Sm2O2S after annealing at 1100 K and (b) Sm2O2SO4 at 1300 K.  
+R.V. Rodrigues et al.                                                                                                                                                                                                                           
+Optical Materials 107 (2020) 110160
+5
+emission spectrum displays relatively lower intensity 4G5/2 → 6H9/2 
+transition [25] with the dominant 4G5/2 → 6H7/2 magnetic dipole one. In 
+order to interpret futher this result, Judd–Ofelt (JO) parameters and 
+quantum efficiency (η) were calculated for the Sm3þ ion based on the 
+emission spectral data. 
+3.2. Oscillator strengths, Judd Ofelt analysis and radiative properties 
+The Judd–Ofelt (JO) theory was applied to the radiative transitions 
+in the 4f5 intraconfigurational energy levels of the Sm3þ ion to calculate 
+the JO parameters [26,27]. The calculated oscillator strength (<cal) of 
+the induced electric-dipole transition from the fundamental (ΨJ) to the 
+excited state (Ψ’J’) depends on the JO parameters Ωλ (λ ¼ 2, 4 and 6), as 
+described in Eq (1): 
+fcal ¼
+� 8π2mcv
+3hð2J þ 1Þ
+��/C0 n2 þ 22�
+9n
+�
+⋅
+X
+λ¼2;4;6
+ΩλðΨJkUλkΨ ;J;Þ2 (1)  
+where n is the wavenumber (cm/C0 1) of the transition from ground state 
+(ΨJ) to excited energy level (Ψ’J’), n is the refractive index, c is the 
+velocity of light in vacuum, m is the mass of an electron, (n2 þ 2)2/9n is 
+the Lorentz local field correction accounts for the dipole–dipole transi-
+tion, J is the total angular momentum of the ground state, Ωλ is the in-
+tensity parameter and kUλk2 are the squared doubly reduced matrix 
+elements of the unit tensor operator, which are evaluated from the in-
+termediate coupling approximation for a transition from ΨJ to Ψ’J’. The 
+experimental oscillator strength (<exp) is directly proportional to the 
+absorption curve and is defined as [21,29]: 
+fexp ¼ 2:303mc2
+Nπe2
+Z
+εðvÞdv ¼ 4:318⋅10/C0 9
+Z
+εðvÞdv (2)  
+where N is the Avagadro’s number, ε(ʋ) is the molar absorptivity of the 
+band at a wavenumber ʋ(cm/C0 1), e is the charge of an electron. The 
+experimental (<exp) and calculated (<cal) oscillator strengths of the 
+various absorption lines as well as δrms deviation are shown in Table 2. 
+Fig. 6. The excitation spectrum of the Sm2O2S monitoring the Sm3þwith 
+emission at 604 nm. 
+Fig. 7. The absorption spectrum of the Sm2O2S monitoring the Sm3þ with 
+emission at 604 nm. 
+Fig. 8. The emission spectrum of the Sm2O2S under excitation at 466 nm.  
+R.V. Rodrigues et al.                                                                                                                                                                                                                           
+Optical Materials 107 (2020) 110160
+6
+Wereas, p is total number of energy levels of Sm3þ ion present in the 
+fitting procedure. 
+δrms ¼
+"P/C0 fexp /C0 fcal �2
+p
+#1 = 2
+(3) 
+Generally, the experimental intensity parameters are important to 
+get information on the symmetry site occupied by the rare earth ion and 
+the transition rate of their respective energy levels. The values of the JO 
+parameters obtained for the Sm3þ ion in Sm2O2S phosphor were in order 
+of the Ω4>Ω6>Ω2. The Ω2 intensity parameter of the Sm3þ is by far more 
+sensitive to the covalency, local structural and symmetry of the ligand 
+field around the Sm3þ site [30]. Whereas, the Ω4 and Ω6 parameters 
+depend on the oxysulfide matrix and dielectric property of the media, 
+affecting by the vibronic transitions of the Sm3þ ions bound to the ligand 
+atoms [31,32]. The quality of the phosphor can be characterized by 
+determining the spectroscopic quality factor X ¼ Ω4/Ω6 [33–36]. The 
+trends in the experimental intensity parameters values and spectro-
+scopic quality factor of the Sm2O2S can be comparerd with the other 
+reported Sm3þ phosphors, as shown in Table 3. However, the value of X 
+for the Sm2O2S was found higher than that of the Sm2O3, confirming the 
+higly efficient luminescence behaviour of the Sm2O2S. The derived JO 
+intensity parameter (Ωλ) values were further used to calculate the other 
+radiative parameters, such as transition probability (A), stimulated 
+emission cross-section (σE P) and branching ratios (βR) for the excited 
+energy levels of Sm3þ ions, which correspond to the 4G5/2 → 6H5/2, 
+4G5/2 → 6H7/2 and 4G5/2 → 6H9/2 transitions, referring the earlier re-
+ported research works [37–40], as the results are shown in Table 4. The 
+radiative transition probability (A) can be equationally derived as follow 
+[38]: 
+Fig. 9. Energy level diagram of Sm3þ ion and the proposed mechanism giving rise to the 4G5/2 → 6H5/2, 4G5/2 → 6H7/2 and 4G5/2 → 6H9/2 transitions and cross 
+relaxation channels in Sm2O2S. 
+Fig. 10. CIE chromaticity diagram of Sm2O2S phosphor.  
+R.V. Rodrigues et al.                                                                                                                                                                                                                           
+Optical Materials 107 (2020) 110160
+7
+AðΨJ; Ψ ;J;Þ ¼ Aed þ Amd ¼ 64π2
+3hλ3ð2J þ 1Þ⋅
+�/C0 n2 þ 22�
+9n Sed þ n3Smd
+�
+(4)  
+where Aed is electric-dipole and Amd is magnetic-dipole contributions, n 
+(n2 þ 22)/9 is the local field correction for the electric dipole transitions, 
+and n3 is the local field correction for magnetic dipole transitions, Sed 
+and Smd correspond to the electric and magnetic-dipole line strengths, 
+respectively, which can be explained as by following Eqs: 
+Sed ¼ e2
+X
+λ¼2;4;6
+ΩλAðΨJ; Ψ ;J;Þ2 (5)  
+Smd ¼ e2h2
+16π2m2c2ΩλðΨJ; kL þ 2SkΨ ;J;Þ2 (6) 
+The total radiative transition probability AT is given as the sum of A 
+(ΨJ, Ψ’J’) terms calculated for all the terminal levels that can be 
+expressed as: 
+ATðΨJÞ ¼
+X
+AðΨJ; Ψ ;J;Þ (7) 
+The radiative lifetime (τR) of the ΨJ state is represented by: 
+τRðΨJÞ ¼ ½ATðΨJÞ�/C0 1 (8) 
+The branching ratio (βR) can be obtained from the following Eq: 
+βRðΨJ; Ψ ;J;Þ ¼ AðΨJ; Ψ ;J;Þ ATΨJ (9) 
+The values of the experimental branching ratios can be derived from 
+the relative areas of the emission lines. The peak stimulated emission 
+cross-section (σE P) can be calculated using the expression: 
+σE P ¼ λ4 pA 8πcn2Δλeff (10)  
+where n is there fractive index, λp is the wavelength of emission peak and 
+Δλleff is the effective linewidth of the transition, which is given by Eq: 
+Δλeff ¼ 1 Imax
+Z
+IðλÞdλ (11)  
+where I is the luminescence intensity and Imax is the emission intensity at 
+band maximum. 
+The Judd–Ofelt (x 10/C0 20 cm2) parameters (Ωλ) trends and spectro-
+scopic quality factor (X) for the Sm2O2S were determined as: Ω2 ¼ 0.91, 
+Ω4 ¼ 3.78, Ω6 ¼ 2.16 and X ¼ 1.75. Therefore, the obtained lower value 
+of Ω2 parameter is due to the lowest percent covalent character of the 
+bonded Sm3þ ion in Sm2O2S. it is noteworthy that the existance ionic 
+nature of bond is more predominant than the covalent nature in the 
+inorganic compounds, which is further confirmed by the higher values 
+of Ω4 and Ω6 parameters. 
+3.3. Decay time 
+The room temperature luminescence decay time (τ) of the 4G5/2 
+emitting level in Sm2O2S exhibits a non-exponential behaviour (Fig. 11). 
+The average decay time can be determined by the following expression 
+[28,41]: 
+τexp ¼
+R tIðtÞdtR IðtÞdt (12)  
+where I(t) is the emission intensity at time ‘t’. The experimental lifetime 
+(τexp) can be obtained using the following Eq [42]: 
+1
+τexp
+¼ 1 τrad þ WMPR þ WET þ ::::: (13) 
+Table 2 
+Energy transitions (λ), the experimental (<exp), calculated (<calc) oscillator strengths and deviation (δrms) for Sm2O2S crystal.  
+6H5/2→ λ(cm/C0 1) <exp(x10/C0 6) <calc(x10/C0 6) Δ< 
+6F1/2 6,422 1.019 1.149 0.129 
+6H15/2 6,578 1.005 0.724 /C0 0.280 
+6F3/2 6,830 0.941 0.721 /C0 0.220 
+6F5/2 7,331 1.010 1.170 0.160 
+6F7/2 8,090 0.995 1.075 0.080 
+6F9/2 9,090 0.979 0.929 /C0 0.050 
+6F11/2 10,214 0.965 1.065 0.100 
+4M15/2 21,141 1.004 0.294 /C0 0.709 
+4I13/2 21,436 0.986 1.076 0.090 
+4F5/9 22,148 0.970 0.850 /C0 0.119 
+6P3/2 þ 4F7/2 24,630 0.990 0.400 /C0 0.589 
+4L15/2 25,608 1.001 0.981 /C0 0.020 
+6P7/2 þ 4D1/2 26,490 0.993 1.103 0.110 
+4D3/2 27,100 0.975 1.285 0.309 
+4D7/2 28,901 1.023 0.863 /C0 0.160 
+δrms(x10/C0 6)  �0.4  
+τexp(ms)  0.43  
+η  73.2%   
+Table 3 
+Emission band position (λ), radiative transition probabilities (AR), effective band 
+widths (Δλeff), stimulated emission cross-sections (σ(λp)) and radiative branching 
+ratio (βR).  
+Transition (4G5/ 
+2→) 
+λ(cm/C0 1) AR 
+(s/C0 1) 
+Δλeff 
+(nm) 
+σ(λp)(x10/C0 22 
+cm2) 
+βR 
+(%) 
+6H9/2 15,313 156.4 26.20 9.13 22.3 
+6H7/2 16,556 189.9 50.60 9.57 56.7 
+6H5/2 17,482 5.31 26.4 1.15 22  
+Table 4 
+Variation of Judd-Ofelt parameters Ωλ (x10/C0 20 cm2), trends of Ωλ parameters 
+and spectroscopic quality factor (Ω4/Ω6).  
+Matrix Ω2 Ω4 Ω6 Trend of Ωλ Ω4/Ω6 Refs 
+Sm2O2S 0.91 3.78 2.16 Ω4>Ω6>Ω2 1.75 – 
+Sm2O3 1.07 1.45 0.84 Ω4>Ω2>Ω6 1.73 [46] 
+K2YF5:Sm 0.38 3.55 2.18 Ω4>Ω6>Ω2 1.62 [47] 
+PbO–PbF2:Sm 1.16 2.60 1.40 Ω4>Ω2>Ω6 1.85 [36] 
+PKAZLF:Sm 4.50 7.40 3.93 Ω4>Ω2>Ω6 2.18 [48] 
+PKFBA:Sm 1.50 3.75 1.89 Ω4>Ω6>Ω2 1.98 [49]  
+R.V. Rodrigues et al.                                                                                                                                                                                                                           
+Optical Materials 107 (2020) 110160
+8
+where (τrad) is the radiative lifetime calculated from JO theory, WMPR is 
+the multiphonon relaxation probability, WET is the energy transfer 
+probability between Sm3þ and O2S6/C0 ligand. The multiphonon relaxa-
+tion rate (WMPR) is given by Ref. [43]: 
+WMPR ¼ 1 τexp /C0 1 τrad (14) 
+The quantum (η) efficiency of the 4G5/2 emitting level can be 
+determined according to the following Eq [44]: 
+η ¼ τexp
+τrad
+⋅100% (15) 
+Therefore, the calculated value of quantum efficiency for the Sm2O2S 
+phosphor was found to be 73.2%. The above equations (6)–(9) were 
+used to determine the radiative transition rates (AR), radiative lifetime 
+(τR), stimulated emission cross section σ(λp) and branching ratios (βR) of 
+the three transitions (4G5/2 → 6H5/2, 4G5/2 → 6H7/2 and 4G5/2 → 6H9/2) of 
+Sm3þ ion, accordingly their obtained values are presented in Table 3. 
+The obtained result of radiative transition probabilities shows that the 
+4G5/2 → 6H7/2 transition has the highest radiative transition rate when 
+compared to the other transitions. The value of emission branching ratio 
+ultimately indicates the possibility of getting stimulated emission from a 
+specific transition, considering an important parameter for designing a 
+laser. Thus, the maximum value of 56.7% was found for the 4G5/2 → 6H7/ 
+2 transition, which is in a good agreement with the experimental 
+branching ratio. This larger value of branching ratio suggests that the 
+respective transition can potentially give rise to lasing action. Stimu-
+lated emission cross-section σ(λp) value represents the rate of energy 
+extraction from the lasing material. The values of this parameter for the 
+Sm3þ ion transitions were found in order of 4G5/2 → 6H7/2>6H9/2>6H5/2, 
+indicating higher value of σ(λp) (9.57 � 10/C0 22 cm2) for the 4G5/2 → 6H7/2 
+transition, as shown in Table 3. 
+The decay curve of Sm3þ ion was well fitted with the Inokuti- 
+Hirayama (I–H) model [45], suggesting the Sm–Sm (donor-acceptor) 
+ions interaction, which is principally of dipole-dipole in nature. Never-
+theless, the measured lifetime for the 4G5/2 emitting level of Sm3þ ion 
+was found to be 0.43 ms.The donor atom is excited to the excited energy 
+level by absorbing radiation (Fig. 9), undergoing either direct energy 
+transfer to the acceptor or through energy migration process within 
+donor until it reaches to acceptor atom. The relaxation process can be 
+well described by fitting it with the I–H model, when the energy 
+migration process is assumed to be negligible and donor-acceptor are 
+equally distributed in the host matrix. The intensity of emission decay 
+can be described by following Eq: 
+It ¼ I0 exp
+8
+><
+>: /C0 t τ0 /C0 Q � t τ0 �3 S
+9
+>=
+>; (16)  
+where, S can be 6(Γ(X) ¼ 1.77), 8(Γ(X) ¼ 1.43) and 10(Γ(X) ¼ 1.3) for 
+dipole-dipole, dipole-quadrupole and quadrupole-quadrupole in-
+teractions respectively. The energy transfer parameter (Q) can be 
+assessed according to the following Eq: 
+Q ¼ 4π 3 Γ � 1 /C0 3 S � N0R3 0 (17)  
+where, N0 is an acceptor ion concentration, R0 is a critical energy 
+transfer distance that can be described as: the acceptor-donor separation 
+at which energy transfer rate of acceptor ion is equal to the decay rate of 
+donor ion. The acceptor-donor atoms coupling constant or energy 
+transfer probability (CDA) and donor acceptor interaction parameter 
+(WET) can be evaluated by using the following expression: 
+CDA ¼ RðSÞ 0 τ/C0 1 0 and WET ¼ CDARðSÞ 0 (18) 
+This process has well described in Fig. 9 through the energy 
+transfer ①②③ mechanisms. 
+4. Conclusion 
+The thermal stability and luminescence behaviour of the Sm2O2S/ 
+Sm2O2SO4 materials were assessed, employing the TG/DTG and pho-
+toluminescence spectroscopy, respectively. The Sm2O2S phosphor was 
+obtained by thermal decomposition of Sm2(SO4)3∙7/2H2O in CO reduce 
+atmosphere at 1100 K, while the Sm2O2SO4 at 1300 K in dynamic air 
+atmosphere. XRD patterns showed the trigonal structure of Sm2O2S with 
+P3mðD3 3dÞ and monoclinic of Sm2O2SO4 with C2/c space group. The four 
+fundamental modes v1, v2, v3, and v4 were observed in Raman spectrum 
+of the Sm2O2SO4, suggesting a lowering of symmetry from Td to C2v, 
+wheras, only v2 mode was displayed in the Sm2O2S spectrum with 
+lowering of symmetry from Td to C3v. The Sm2O2S phosphor manifested 
+reddish-orange emission, due to the contributions of 4G5/2 → 6H5/2, 4G5/ 
+2 → 6H7/2 and 4G5/2 → 6H9/2 transitions of Sm3þ ion under excitation at 
+466 nm (6H5/2 → 4I13/2). Relatively higher values of radiative transition 
+rate (AR), stimulated emission cross section σ(λp) and branching ratios 
+(βR) were determined for the 4G5/2 → 6H7/2 transition, when compared 
+to the other transitions, apploying Judd Ofelt theory. The considerable 
+value (73.2%) of quantum efficiency (η) was found for Sm2O2S, sug-
+gesting an efficient lasing material for application as a reddish-orange 
+emitting phosphor in UV-based White LEDs. 
+Author agreement 
+R.V. Rodrigues: Conceptualization, Methodology, Formal analysis, 
+Investigation, Writing - Original Draft Ł. Marciniak: Formal analysis, 
+Investigation, E.J.B. Muri: Conceptualization, Methodology, P.C.M. 
+Cruz: Investigations R.C.S. Oliveira: Investigations, A.S. Borges: In-
+vestigations L.U. Khana: Methodology, Formal analysis, Investigation, 
+Writing - Original Draft A.A.L. Marins: Investigations, J.R. Matos: In-
+vestigations W. Strȩk: Conceptualization 
+Declaration of competing interest 
+The authors declare that they have no known competing financial 
+Fig. 11. Decay time profiles of the 4G5/2 state the Sm2O2S emission at 604 nm 
+upon 466 nm excitation. 
+R.V. Rodrigues et al.                                                                                                                                                                                                                           
+Optical Materials 107 (2020) 110160
+9
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper. 
+Acknowledgments 
+Project supported by:1Higher Education Personnel Improvement 
+Coordination (CAPES), 2Laboratory of Thermal Analysis Prof. Ivo Giolito 
+(LATIG-USP), 3Laboratory of f-block Elements (Leb-f) USP, 4Petroleum 
+Nucleus (LABPETRO-UFES) of Federal University of Espirito Santo 
+(0050.0022844.06.4 and CT-Infra 01/2007-FINEP 0202/08), 5Institute 
+of Low Temperature and Structure Research and the Polish Academy of 
+Sciences. 
+References 
+[1] V. Hegde, A. Wagh, H. Hegde, C.S.D. Vishwanath, S.D. Kamath, Spectroscopic 
+investigation on europium doped heavy metal borate glasses for red luminescent 
+application, Appl. Phys. A 123 (2017) 302–315. 
+[2] G. Li, Y. Tian, Y. Zhao, J. Lin, Recent progress in luminescence tuning of Ce3þ and 
+Eu2þ-activated phosphors for pc-WLEDs, Chem. Soc. Rev. 44 (2015) 8688–8713. 
+[3] J. Huo, L. Dong, W. Lü, B. Shao, H. You, Novel tunable green-red-emitting 
+oxynitride phosphors co-activated with Ce3þ, Tb3þ and Eu3þ: photoluminescence 
+and energy transfer, Phys. Chem. Chem. Phys. 19 (2017) 17314–17323. 
+[4] S.Q. Deng, Z.P. Xue, Y.H. Yang, Q. Yang, Y.L. Liu, J. Mater, Sci. Technol. 28 (7) 
+(2012) 666–672. 
+[5] B. Lei, Y. Liu, G. Tang, Z. Ye, C. Shi, Template-free fabrication and luminescent 
+characterization of highly uniform and monodisperse Y2O2S: Sm3þ hollow 
+submicrospheres, Mater. Chem. Phys. 87 (2004) 227–232. 
+[6] R.V. Rodrigues, Ł. Marciniak, L.U. Khan, A.A.L. Marins, R. Tomala, E.J.B. Muri, J. 
+R. Matos, W. Strȩk, Synthesis, photoluminescence properties and thermal 
+investigation by TG-MS of RE(DAS)3⋅xH2O (RE¼ Eu3þ, Tb3þ), J. Rare Earths 37 
+(2019) 1164–1169. 
+[7] A. Yang, J. Qiu, M. Zhang, H. Ren, C. Zhai, S. Qi, B. Zhang, D. Tang, Z. Yang, Mid- 
+infrared luminescence of Dy3þ ions in modified Ga-Sb-S chalcogenide glasses and 
+fibers, J. Alloys Compd. 695 (2017) 1237–1242. 
+[8] I. Levchuk, A. Osvet, X. Tang, M. Brandl, J.D. Perea, F. Hoegl, G.J. Matt, R. Hock, 
+M. Batentschuk, C.J. Brabec, Brightly Luminescent and Color-Tunable 
+Formamidinium Lead Halide perovskite FAPbX3 (X ¼ Cl, Br, I) colloidal 
+nanocrystals, Nano Lett. 17 (2017) 2765–2770. 
+[9] L.C.V. Rodrigues, J. H€ols€a, H.F. Brito, M. Mary�sko, J.R. Matos, P. Paturi, R. 
+V. Rodrigues, M. Lastusaari, Magneto-optical studies of valence instability in 
+europium and terbium phosphors, J. Lumin. 170 (2016) 701–706. 
+[10] Y. Abbas, J. Rossat-Mignod, G. Quezel, C. Vettier, Magnetic structures of 
+dysprosium oxysulfide and dysprosium oxyselenide, Solid State Commun. 14 (11) 
+(1974) 1115–1118. 
+[11] R.V. Rodrigues, L. Marciniak, L.U. Khan, J.R. Matos, H.F. Brito, W. Stręk, 
+Luminescence investigation of Dy2O2S and Dy2O2SO4 obtained by thermal 
+decomposition of sulfate hydrate, J. Rare Earths 34 (8) (2016) 814–819. 
+[12] M. Akiyama, Blue-green light photochromism in europium doped BaMgSiO4, Appl. 
+Phys. Lett. 97 (2010) 181905. 
+[13] L. Li, N. Kun, C.Z. Wang, B. You, Y. Chen, W. Zhang, C. Shi, A white long-lasting 
+phosphor Y2O2S: Tb3þ, Sm3þ: an improvement of Y2O2S: Tb3þ, J. Rare Earths 26 
+(5) (2008) 648–651. 
+[14] J. Thirumalai, R. Chandramohan, R. Divakar, E. Mohandas, M. Sekar, 
+P. Parameswaran, Eu3þ doped gadolinium oxysulfide (Gd2O2S) 
+nanostructures—synthesis and optical and electronic properties, Nanotechnology 
+19 (2008) 395703. 
+[15] C. Feldmann, T. Jüstel, C.R. Ronda, P.J. Schmidt, Inorganic luminescent materials: 
+100 years of research and application 13 (7) (2003) 511–516. 
+[16] Y. Kang, W. Mingwen, L. Shixiang, Z.Ludan, L. Wenjun, Effects of host doping on 
+spectral and long-lasting properties of Sm3þ-doped Y2O2S, J. Rare Earths 24 (5) 
+(2006) 524–528. 
+[17] Nakamoto K. Infrared, Raman Spectra, Of Inorganic and Coordination Compounds, 
+fourth ed., Wiley, New York, 1986. 
+[18] R.V. Rodrigues, L.C. Machado, J.R. Matos, E.J.B. Muri, A.A.L. Marins, H.F. Brito, C. 
+A.C. Passos, Oxysulfate/oxysulfide of Tb3þ obtained by thermal decomposition of 
+terbium sulfate hydrates under different atmospheres, J. Therm. Anal. Calorim. 
+122 (2015) 765–773. 
+[19] C.L. Lo, J.G. Duh, B.S. Chiou, C.C. Peng, L. Ozawa, Synthesis of Eu3þ-activated 
+yttrium oxysulfide red phosphor by flux fusion method, Mater. Chem. Phys. 71 (2) 
+(2001) 179–189. 
+[20] L. Lin, C. Kun, W. Zhifang, Y. Baogui, C. Yonghu, Z. Weiping, S. Chaoshu, A white 
+long-lasting phosphor Y2O2S: Tb3þ,Sm3þ: an improvement of Y2O2S: Tb3þ, J. Rare 
+Earths 26 (5) (2008) 648–651. 
+[21] M. Machida, T. Kawano, M. Eto, D. Zhang, K. Ikeue, Ln dependence of the large- 
+capacity oxygen storage/release property of Ln oxysulfate/oxysulfide systems, 
+Chem. Mater. 19 (2007) 954–960. 
+[22] S.W. Lee, J.R. Jeong, C.S. Ra, Y.K. Sohn, Hydrothermal synthesis and 
+characterization of Sm2O2SO4 nanoplates, Bull. Kor. Chem. Soc. 38 (10) (2017) 
+1149–1154. 
+[23] J. Llanos, V. S�anchez, C. Mujica, A. Buljan, Synthesis, physical and optical 
+properties, and electronic structure of the rare-earth oxysulfides Ln2O2S (Ln¼ Sm, 
+Eu), Mater. Res. Bull. 37 (14) (2002) 2285–2291. 
+[24] J. Llanos, C. Mujica, A. Henrı́quez, P.G. Romero, E. Molins, Structure refinement of 
+samarium monothio oxide, J. Alloys Compd. 316 (1–2) (2001) 90–92. 
+[25] A.N. Meza-Rocha, A. Speghini, M. Bettinelli, U. Caldi~no, Orange and reddish- 
+orange light emitting phosphors: Sm3þ and Sm3þ/Eu3þ doped zinc phosphate 
+glasses, J. Lumin. 167 (2015) 305–309. 
+[26] B.R. Judd, Optical absorption intensities of rare-earth ions, Phys. Rev. 127 (1962) 
+750–761. 
+[27] G.S. Ofelt, Intensities of crystal spectra of rare-earth ions, J. Chem. Phys. 37 (1962) 
+511–520. 
+[28] C. Gorller-Walrand, K. Binnemans, in: K.A. Gschneidher, J. Eyring (Eds.), 
+Handbook on the Physics and Chemistry of Rare Earths, vol. 25, 1998, 
+pp. 101–264. 
+[29] V.D. Rodriguez, I.R. Martin, R. Alcala, R. Cases, Optical properties and cross 
+relaxation among Sm3þ ions in fluorzincate glasses, J. Lumin. 54 (1992) 231–236. 
+[30] S. Tanabe, T. Ohayagi, N. Soga, T. Hanada, Compositional dependence of Judd- 
+Ofelt parameters of ions in alkali-metal borate glasses, Phys. Rev. B 46 (1992) 
+3305–3310. 
+[31] W.F. Krupke, Optical Absorption, Fluorescence Intensities, In several rare-earth- 
+doped Y2O3 and LaF3 single crystals, Phys. Rev. 145 (1966) 325–337. 
+[32] G. Lakshminarayana, Rong Yang, Mengfei Mao, Jianrong Qiu, Spectral analysis of 
+RE3þ(RE¼ Sm, Dy, and Tm): P2O5–Al2O3–Na2O glasses, Opt. Mater. 31 (2009) 
+1506–1512. 
+[33] B.C. Jamalaiah, J. Sureshkumar, A. Mohan Babu, T. Suhasini, L. Ramamoorthy, 
+Photoluminescence properties of Sm3þ in LBTAF glasses, J. Lumin. 129 (2009) 
+363–369. 
+[34] M.J. Ayasimhadri, L.R. Moorthy, S.A. Saleem, R.V.S.S.N. Ravikumar, Spectroscopic 
+characteristics of Sm3þ-doped alkali fluorophosphate glasses, Spectrochim, Acta 
+Part A 64 (2006) 939–944. 
+[35] A.G. Souza Filho, J. Mendes Filho, F.E.A. Melo, M.C.C. Custodio, R. Lebullenger, A. 
+C. Hernandes, Optical properties of Sm3þ doped lead fluoroborate glasses, J. Phys. 
+Chem. Solid. 61 (2000) 1535–1542. 
+[36] P. Nachimuthu, R. Jagannathan, V. Nirmal Kumar, D. Narayana Rao, Absorption 
+and emission spectral studies of Sm3þ and Dy3þ ions in PbO-PbF2 glasses, J. Non 
+Cryst. Solids 217 (1997) 215–223. 
+[37] S. Shanmuga Sundari, K. Marimuthu, M. Sivaraman, S. Surendra Babu, 
+Composition dependent structural and optical properties of Sm3þ-doped sodium 
+borate and sodium fluoroborate glasses, J. Lumin. 130 (2010) 1313–1319. 
+[38] C.K. Jayasankar, P. Babu, Optical properties of Sm3þ ions in lithium borate and 
+lithium fluoroborate glasses, J. Alloys Compd. 307 (2000) 82–95. 
+[39] M. Jayasimhadri, Eun-jin Cho, Ki-Wan Jang, Ho Sueb lee, SunIl Kim, Spectroscopic 
+properties and judd–ofelt analysis of Sm3þ doped lead–germanate–tellurite glasses, 
+J. Phys. D Appl. Phys. 41 (1–7) (2008) 175101. 
+[40] B.C. Jamalaiah, M.V. Vijaya Kumar, K. Rama Gopal, Fluorescence properties and 
+energy transfer mechanism of Sm3þ ion in lead telluroborate glasses, Opt. Mater. 
+33 (11) (2011) 1643–1647. 
+[41] F. Lahoz, I.R. Martin, J. Mendez-Ramos, P. Nunez, Dopant distribution in a Tm3 
+þ–Yb3þ codoped silica based glass ceramic: an infrared-laser induced upconversion 
+study, J. Chem. Phys. 120 (2004) 6180–6190. 
+[42] T. Miyakawa, D.L. Dexter, Phonon sidebands, multiphonon relaxation of excited 
+states, and phonon-assisted energy transfer between ions in solids, Phys. Rev. B 1 
+(1970) 2961. 
+[43] J.P. Vander Ziel, L.G. VanUitert, W.H. Grodkiewicz, R.M. Mikulyak, 1.5-μm 
+infrared excitation of visible luminescent in Y1/C0 xErxF3 and Y1/C0 x/C0 yErxTmyF3 via 
+resonant-energy transfer, J. Appl. Phys. 60 (1986) 4262–4267. 
+[44] R. Praveena, V. Venkatramu, P. Babu, C.K. Jayasankar, Fluorescence spectroscopy 
+of Sm3þ ions in P2O5–PbO–Nb2O5 glasses, Physica B 403 (2008) 3527–3534. 
+[45] M. Inokuti, F. Hirayama, Influence of energy transfer by the exchange mechanism 
+on donor luminescence, J. Chem. Phys. 43 (1965) 1978–1988. 
+[46] D.D. Ramteke, A. Balakrishna, Vijay Kumar, H.C. Swart, Luminescence dynamics 
+and investigation of Judd-Ofelt intensity parameters of Sm3þ ion containing 
+glasses, Opt. Mater. 64 (2017) 171–178. 
+[47] P.V. Do, V.P. Tuyen, V.X. Quang, N.T. Thanh, V.T.T. Ha, N.M. Khaidukov, Yong-Ill 
+Lee, B.T. Huy, Judd–Ofelt analysis of spectroscopic properties of Sm3þ ions in 
+K2YF5 crystal, J. Alloys Compd 520 (2012) 262–265. 
+[48] K.-S. Lim, N. Vijaya, C.R. Kesavulu, C.K. Jayasankar, Structural and luminescence 
+properties of Sm3þ ions in zinc fluorophosphate glasses, Opt. Mater. 35 (2013) 
+1557–1563. 
+[49] T. Suhasini, J.S. Kumar, T. Sasikala, K. Jang, H.S. Lee, M. Jayasimhadri, J.H. Jeong, 
+S.S. Yi, L.R. Moorthya, Absorption and fluorescence properties of Sm3þ ions in 
+fluoride containing phosphate glasses, Opt. Mater. 31 (2009) 1167–1172. 
+R.V. Rodrigues et al.                                                                                                                                                                                                                           

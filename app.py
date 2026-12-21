@@ -26,6 +26,12 @@ from Judd_Ofelt.omega_parameters import (
     Inputs as JuddOfeltInputs,
     calculate as calculate_judd_ofelt,
 )
+from Judd_Ofelt.absorption_parameters import (
+    experimental_oscillator_strength,
+    fit_judd_ofelt,
+    integrate_absorption_band,
+    molar_absorption_from_absorbance,
+)
 from xeol_light_yield.apparent_light_yield import (
     calculate_absorption_corrected_light_yield,
     calculate_apparent_light_yield,
@@ -3726,6 +3732,205 @@ def main():
                 hide_index=True,
                 use_container_width=True,
             )
+
+    absorption_ions = {"Sm3+", "Er3+", "Nd3+", "Dy3+", "Tb3+"}
+    if uploaded_file is not None and ion_filter in absorption_ions:
+        st.markdown(
+            '<div class="jo-main-heading jo-main-heading-results">'
+            '<span class="jo-main-heading-kicker">Absorption-based method</span>'
+            '<div class="jo-main-heading-title">'
+            f"Judd–Ofelt parameters ({ion_filter})"
+            "</div></div>",
+            unsafe_allow_html=True,
+        )
+        st.write(
+            "Provide an absorption spectrum and transition/reduced-matrix-element "
+            "data. Experimental oscillator strengths are integrated in "
+            "wavenumber; matrix elements must come from an independently "
+            "established intermediate-coupling dataset."
+        )
+
+        absorption_file = st.file_uploader(
+            "Absorption spectrum (two-column wavelength/absorbance or wavelength/molar epsilon)",
+            type=["csv", "txt", "dat"],
+            key=f"absorption_jo_spectrum_{spectrum_identity}",
+        )
+        absorption_kind = st.selectbox(
+            "Absorption file quantity",
+            ["Absorbance", "Molar absorption coefficient epsilon"],
+            key=f"absorption_jo_quantity_{spectrum_identity}",
+        )
+        parameter_columns = st.columns(3)
+        concentration_mol_l = parameter_columns[0].number_input(
+            "Concentration (mol/L)",
+            min_value=0.0,
+            value=0.0,
+            format="%.8g",
+            key=f"absorption_jo_concentration_{spectrum_identity}",
+        )
+        path_length_cm = parameter_columns[1].number_input(
+            "Optical path length (cm)",
+            min_value=0.0,
+            value=1.0,
+            format="%.8g",
+            key=f"absorption_jo_path_{spectrum_identity}",
+        )
+        refractive_index = parameter_columns[2].number_input(
+            "Refractive index (n)",
+            min_value=0.000001,
+            value=1.5,
+            format="%.8g",
+            key=f"absorption_jo_n_{spectrum_identity}",
+        )
+        ground_j_defaults = {"Sm3+": 2.5, "Er3+": 7.5, "Nd3+": 4.5, "Dy3+": 7.5, "Tb3+": 6.0}
+        ground_j = st.number_input(
+            "Ground-state J",
+            min_value=0.0,
+            value=ground_j_defaults[ion_filter],
+            format="%.1f",
+            key=f"absorption_jo_ground_j_{spectrum_identity}",
+        )
+        baseline_correct = st.checkbox(
+            "Subtract band-local baseline minimum",
+            value=True,
+            key=f"absorption_jo_baseline_{spectrum_identity}",
+        )
+
+        default_transitions = pd.DataFrame({
+            "Transition": [
+                f"{ion_filter} transition 1",
+                f"{ion_filter} transition 2",
+                f"{ion_filter} transition 3",
+                f"{ion_filter} transition 4",
+            ],
+            "Band lower (nm)": [400.0, 500.0, 600.0, 700.0],
+            "Band upper (nm)": [410.0, 510.0, 610.0, 710.0],
+            "Center (cm^-1)": [24500.0, 19800.0, 16500.0, 14200.0],
+            "U(2)^2": [0.0, 0.0, 0.0, 0.0],
+            "U(4)^2": [0.0, 0.0, 0.0, 0.0],
+            "U(6)^2": [0.0, 0.0, 0.0, 0.0],
+            "f_exp manual (x10^-6)": [0.0, 0.0, 0.0, 0.0],
+        })
+        transition_table = st.data_editor(
+            default_transitions,
+            num_rows="dynamic",
+            use_container_width=True,
+            key=f"absorption_jo_transitions_{spectrum_identity}",
+        )
+
+        absorption_wavelength = None
+        absorption_value = None
+        if absorption_file is not None:
+            try:
+                if absorption_file.name.lower().endswith(".csv"):
+                    try:
+                        absorption_frame = pd.read_csv(absorption_file)
+                    except Exception:
+                        absorption_frame = pd.read_csv(absorption_file, sep=None, engine="python")
+                else:
+                    absorption_frame = pd.read_csv(absorption_file, sep=r"\s+", header=None)
+                if absorption_frame.shape[1] < 2:
+                    raise ValueError("Absorption data needs wavelength and intensity columns.")
+                absorption_wavelength = absorption_frame.iloc[:, 0].to_numpy(float)
+                absorption_value = absorption_frame.iloc[:, 1].to_numpy(float)
+            except (OSError, ValueError, pd.errors.ParserError) as exc:
+                st.error(f"Could not read the absorption spectrum: {exc}")
+
+        fitted = None
+        if absorption_wavelength is not None and absorption_value is not None:
+            if absorption_kind == "Absorbance":
+                if concentration_mol_l <= 0 or path_length_cm <= 0:
+                    st.warning("Enter concentration and path length to convert absorbance to molar absorption coefficient.")
+                else:
+                    molar_epsilon = molar_absorption_from_absorbance(
+                        absorption_value,
+                        concentration_mol_l,
+                        path_length_cm,
+                    )
+            else:
+                molar_epsilon = absorption_value
+
+            if (
+                absorption_kind == "Molar absorption coefficient epsilon"
+                or (concentration_mol_l > 0 and path_length_cm > 0)
+            ):
+                integrated = []
+                f_exp = []
+                for _, row in transition_table.iterrows():
+                    try:
+                        integral, _ = integrate_absorption_band(
+                            absorption_wavelength,
+                            molar_epsilon,
+                            float(row["Band lower (nm)"]),
+                            float(row["Band upper (nm)"]),
+                            baseline_correct,
+                        )
+                        integrated.append(integral)
+                        f_exp.append(experimental_oscillator_strength(integral))
+                    except ValueError as exc:
+                        integrated.append(np.nan)
+                        f_exp.append(np.nan)
+                        st.caption(f"{row['Transition']}: {exc}")
+                transition_table = transition_table.copy()
+                transition_table["Integrated epsilon"] = integrated
+                transition_table["f_exp spectrum"] = f_exp
+
+        usable = transition_table.dropna()
+        if absorption_file is not None and "f_exp spectrum" in usable.columns:
+            usable = usable[
+                np.isfinite(usable["f_exp spectrum"].to_numpy(float))
+                & (usable["f_exp spectrum"].to_numpy(float) > 0)
+            ].copy()
+            usable["f_exp"] = usable["f_exp spectrum"].to_numpy(float)
+        else:
+            usable = usable[
+                usable["f_exp manual (x10^-6)"].to_numpy(float) > 0
+            ].copy()
+            usable["f_exp"] = (
+                usable["f_exp manual (x10^-6)"].to_numpy(float) * 1e-6
+            )
+
+        usable = usable[
+            (usable["U(2)^2"].to_numpy(float) >= 0)
+            & (usable["U(4)^2"].to_numpy(float) >= 0)
+            & (usable["U(6)^2"].to_numpy(float) >= 0)
+        ]
+        if len(usable) >= 3:
+            try:
+                fitted = fit_judd_ofelt(
+                    usable["f_exp"].to_numpy(float),
+                    usable["Center (cm^-1)"].to_numpy(float),
+                    ground_j,
+                    refractive_index,
+                    usable["U(2)^2"].to_numpy(float),
+                    usable["U(4)^2"].to_numpy(float),
+                    usable["U(6)^2"].to_numpy(float),
+                )
+            except (TypeError, ValueError) as exc:
+                st.error(f"Could not fit absorption-based JO parameters: {exc}")
+        elif len(usable) > 0:
+            st.info("At least three valid transitions are required for a JO fit.")
+
+        if fitted is not None:
+            st.markdown(
+                '<div class="jo-section-heading jo-heading-material">'
+                "Calculated absorption-based JO parameters</div>",
+                unsafe_allow_html=True,
+            )
+            result_columns = st.columns(3)
+            for column, name in zip(
+                result_columns,
+                ("Omega2", "Omega4", "Omega6"),
+            ):
+                column.metric(f"{name} × 10²⁰ (cm²)", f"{fitted[name]:.6g}")
+            st.caption(
+                f"RMS oscillator-strength residual: {fitted['rms']:.3e}; "
+                f"matrix condition number: {fitted['condition_number']:.3g}"
+            )
+            fitting_table = usable[["Transition", "f_exp", "Center (cm^-1)"]].copy()
+            fitting_table["f_calc"] = fitted["calculated_f"]
+            fitting_table["absolute residual"] = fitted["residual"]
+            st.dataframe(fitting_table, hide_index=True, use_container_width=True)
 
     csv_downloads = st.columns(3)
     csv_downloads[0].download_button(
