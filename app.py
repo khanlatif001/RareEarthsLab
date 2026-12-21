@@ -1705,17 +1705,31 @@ def main():
         .st-key-publication_ready_plot_download button,
         [class*="st-key-cie_diagram_comparison_download_"] button,
         [class*="st-key-cie_diagram_download_"] button {
-            background-color: var(--control-accent);
-            border-color: var(--control-accent);
-            color: #ffffff;
+            background: linear-gradient(105deg, #2563eb 0%, #3b82f6 58%, #60a5fa 100%) !important;
+            border: 1.5px solid #1d4ed8 !important;
+            border-radius: 0.68rem;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            box-shadow: 0 8px 20px rgb(37 99 235 / 28%);
         }
 
         .st-key-publication_ready_plot_download button:hover,
         [class*="st-key-cie_diagram_comparison_download_"] button:hover,
         [class*="st-key-cie_diagram_download_"] button:hover {
-            background-color: var(--control-accent-hover);
-            border-color: var(--control-accent-hover);
-            color: #ffffff;
+            background: linear-gradient(105deg, #1e40af 0%, #1d4ed8 58%, #2563eb 100%) !important;
+            border-color: #1e3a8a !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgb(37 99 235 / 38%);
+        }
+
+        [class*="st-key-cie_diagram_comparison_download_"] button p,
+        [class*="st-key-cie_diagram_comparison_download_"] button span,
+        [class*="st-key-cie_diagram_download_"] button p,
+        [class*="st-key-cie_diagram_download_"] button span {
+            color: #ffffff !important;
+            opacity: 1 !important;
+            visibility: visible !important;
         }
 
         .st-key-comparison_plot_download button {
@@ -2012,6 +2026,68 @@ def main():
 
         [data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stWidgetLabel"] p {
             font-weight: 650;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stNumberInput"] {
+            margin: 0.25rem 0 0.6rem;
+            padding: 0.62rem 0.68rem 0.68rem;
+            border: 1px solid #91b9d6;
+            border-left: 0.32rem solid #2563eb;
+            border-radius: 0.72rem;
+            background: linear-gradient(105deg, #ffffff 0%, #edf6ff 100%);
+            box-shadow: 0 7px 16px rgb(37 99 235 / 11%);
+        }
+
+        [data-testid="stSidebar"] [data-testid="stNumberInput"] [data-testid="stWidgetLabel"] p {
+            color: #1e3a8a;
+            font-size: 1.02rem;
+            font-weight: 800;
+            letter-spacing: 0.008em;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stNumberInput"] [data-baseweb="input"] {
+            border-radius: 0.55rem;
+            background: #ffffff;
+            box-shadow: inset 0 1px 3px rgb(51 65 85 / 8%);
+        }
+
+        [data-testid="stSidebar"] [data-testid="stColorPicker"] {
+            margin: 0.35rem 0 0.65rem;
+            padding: 0.7rem 0.75rem;
+            border: 1px solid #f0a58d;
+            border-left: 0.32rem solid #f97316;
+            border-radius: 0.72rem;
+            background: linear-gradient(105deg, #fffaf7 0%, #fff1e8 100%);
+            box-shadow: 0 7px 16px rgb(249 115 22 / 12%);
+        }
+
+        [data-testid="stSidebar"] [data-testid="stColorPicker"] [data-testid="stWidgetLabel"] p {
+            color: #9a3412;
+            font-size: 1.08rem;
+            font-weight: 800;
+            letter-spacing: 0.012em;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stColorPicker"] input {
+            min-height: 2.35rem;
+            border-radius: 0.55rem;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stCheckbox"] {
+            margin: 0.35rem 0 0.65rem;
+            padding: 0.72rem 0.75rem;
+            border: 1px solid #99c8c3;
+            border-left: 0.32rem solid #0f766e;
+            border-radius: 0.72rem;
+            background: linear-gradient(105deg, #fafffe 0%, #e6f7f3 100%);
+            box-shadow: 0 7px 16px rgb(15 118 110 / 12%);
+        }
+
+        [data-testid="stSidebar"] [data-testid="stCheckbox"] label p {
+            color: #17324d;
+            font-size: 1.08rem;
+            font-weight: 800;
+            line-height: 1.25;
         }
 
         [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
@@ -2704,14 +2780,14 @@ def main():
                         valid_cie_rows.append(cie_row)
                 x_limit_columns = st.sidebar.columns(2)
                 x_min = x_limit_columns[0].number_input(
-                    "E_min",
+                    "Eₘᵢₙ",
                     value=float(all_x.min()),
                     format="%.6f",
                     key=f"comparison_xmin_{controls_key}",
                     help="Lower plot limit in the selected spectral coordinate.",
                 )
                 x_max = x_limit_columns[1].number_input(
-                    "E_max",
+                    "Eₘₐₓ",
                     value=float(all_x.max()),
                     format="%.6f",
                     key=f"comparison_xmax_{controls_key}",
@@ -3048,7 +3124,7 @@ def main():
             if df.attrs.get("axis") == "wavelength_nm":
                 wavelength_columns = st.sidebar.columns(2)
                 wavelength_min = wavelength_columns[0].number_input(
-                    "E_min (nm)",
+                    "Eₘᵢₙ (nm)",
                     min_value=0.000001,
                     value=float(df["x"].min()),
                     step=1.0,
@@ -3057,7 +3133,7 @@ def main():
                     help="Lower wavelength bound for the displayed spectrum.",
                 )
                 wavelength_max = wavelength_columns[1].number_input(
-                    "E_max (nm)",
+                    "Eₘₐₓ (nm)",
                     min_value=0.000001,
                     value=float(df["x"].max()),
                     step=1.0,
