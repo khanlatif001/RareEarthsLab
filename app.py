@@ -1980,6 +1980,34 @@ def main():
             margin-bottom: 0.28rem;
         }
 
+        [data-testid="stSidebar"] [data-baseweb="select"] {
+            margin-top: 0.2rem;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] {
+            margin: 0.35rem 0 0.85rem;
+            padding: 0.72rem 0.75rem 0.78rem;
+            border: 1px solid #9abbe8;
+            border-left: 0.32rem solid #2563eb;
+            border-radius: 0.72rem;
+            background: linear-gradient(105deg, #ffffff 0%, #edf5ff 100%);
+            box-shadow: 0 7px 16px rgb(37 99 235 / 12%);
+        }
+
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-testid="stWidgetLabel"] p {
+            color: #1e3a8a;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.18rem;
+            font-weight: 800;
+            letter-spacing: 0.008em;
+        }
+
+        [data-testid="stSidebar"] [data-baseweb="select"] > div {
+            border-radius: 0.55rem;
+            background: #ffffff;
+            box-shadow: inset 0 1px 3px rgb(51 65 85 / 8%);
+        }
+
         [data-testid="stSidebar"] h1,
         [data-testid="stSidebar"] h2,
         [data-testid="stSidebar"] h3 {
@@ -2795,13 +2823,13 @@ def main():
                 )
                 intensity_limit_columns = st.sidebar.columns(2)
                 intensity_min = intensity_limit_columns[0].number_input(
-                    "Intensity_min",
+                    "Intensityₘᵢₙ",
                     value=intensity_default_min,
                     format="%.6f",
                     key=f"comparison_intensity_min_{controls_key}",
                 )
                 intensity_max = intensity_limit_columns[1].number_input(
-                    "Intensity_max",
+                    "Intensityₘₐₓ",
                     value=intensity_default_max,
                     format="%.6f",
                     key=f"comparison_intensity_max_{controls_key}",
@@ -3147,14 +3175,14 @@ def main():
                 x_axis_limits = (wavelength_min, wavelength_max)
             intensity_columns = st.sidebar.columns(2)
             intensity_min = intensity_columns[0].number_input(
-                "Intensity_min",
+                "Intensityₘᵢₙ",
                 value=float(df["intensity"].min()),
                 format="%.6f",
                 key=f"intensity_min_{spectrum_identity}",
                 help="Lower intensity bound for the displayed spectrum.",
             )
             intensity_max = intensity_columns[1].number_input(
-                "Intensity_max",
+                "Intensityₘₐₓ",
                 value=float(df["intensity"].max()),
                 format="%.6f",
                 key=f"intensity_max_{spectrum_identity}",
