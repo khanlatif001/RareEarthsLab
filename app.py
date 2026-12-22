@@ -862,13 +862,9 @@ def render_apparent_xeol_yield(
         absorption_method = None
         absorption_inputs: dict[str, float] = {}
         if apply_absorption_correction:
-            st.markdown(
-                r"""
-                \[
-                LY_{\mathrm{XAE-corr}}(s)=LY_a(s)
-                \frac{F_{\mathrm{abs,ref}}}{F_{\mathrm{abs},s}}
-                \]
-                """
+            st.image(
+                Path(__file__).resolve().parent / "assets" / "xae_correction_equation.png",
+                width=520,
             )
             absorption_method = st.radio(
                 "X-ray attenuation input",
