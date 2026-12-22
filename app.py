@@ -11,6 +11,7 @@ identification. Review all assignments against the scanned source tables.
 """
 from __future__ import annotations
 import argparse, json
+import html
 import hashlib
 import importlib
 import re
@@ -1192,24 +1193,54 @@ def render_apparent_xeol_yield(
             reference_status == "Certified/traceable absolute value"
             and detector_mode != "No correction available (uncorrected ratio)"
         ):
+            yield_label = "Apparent light yield"
+            yield_badge = "Traceable reference scale"
+        elif reference_status == "Certified/traceable absolute value":
+            yield_label = "Uncorrected apparent yield"
+            yield_badge = "Traceable reference • no response correction"
+        else:
+            yield_label = "Reference-scaled apparent light yield"
+            yield_badge = "Reference-scaled • not absolute"
+
+        yield_value = float(results["apparent_light_yield_photons_per_mev"])
+        if abs(yield_value) >= 1000:
+            yield_value_text = f"{yield_value:,.1f}"
+        elif abs(yield_value) >= 1:
+            yield_value_text = f"{yield_value:,.4g}"
+        else:
+            yield_value_text = f"{yield_value:.4g}"
+
+        st.markdown(
+            f"""
+            <div class="yield-hero">
+              <div class="yield-hero-kicker">Primary result</div>
+              <div class="yield-hero-label">{html.escape(yield_label)}</div>
+              <div class="yield-hero-value-row">
+                <span class="yield-hero-value">{html.escape(yield_value_text)}</span>
+                <span class="yield-hero-unit">photons/MeV</span>
+              </div>
+              <span class="yield-hero-badge">{html.escape(yield_badge)}</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        if (
+            reference_status == "Certified/traceable absolute value"
+            and detector_mode != "No correction available (uncorrected ratio)"
+        ):
             st.success("Apparent light yield calculated on the supplied reference scale.")
-            yield_label = "Apparent light yield (photons/MeV)"
         elif reference_status == "Certified/traceable absolute value":
             st.warning(
                 "The reference is traceable, but no detector-response correction "
                 "was applied; this apparent yield may be wavelength-response biased."
             )
-            yield_label = "Uncorrected apparent yield (reference scale)"
         else:
             st.warning(
                 "The reference is approximate or relative; this result is not an "
                 "absolute light yield."
             )
-            yield_label = "Reference-scaled apparent light yield (not absolute)"
-        st.metric(
-            yield_label,
-            f"{results['apparent_light_yield_photons_per_mev']:.6g}",
-        )
+
         signal_columns = st.columns(3)
         signal_columns[0].metric(
             "Integrated sample signal",
@@ -1695,6 +1726,71 @@ def main():
             --control-ink: #17324d;
             --control-border: #8bb9b4;
             --control-tint: #f0fdfa;
+        }
+
+        .yield-hero {
+            margin: 0.35rem 0 0.8rem 0;
+            padding: 1.35rem 1.55rem 1.18rem;
+            border: 1px solid #99f6e4;
+            border-radius: 1.1rem;
+            background:
+                radial-gradient(circle at 92% 12%, rgb(45 212 191 / 26%), transparent 34%),
+                linear-gradient(135deg, #ecfeff 0%, #f0fdfa 48%, #ffffff 100%);
+            box-shadow: 0 16px 38px rgb(15 118 110 / 16%);
+            overflow: hidden;
+        }
+
+        .yield-hero-kicker {
+            color: #0f766e;
+            font-size: 0.78rem;
+            font-weight: 850;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .yield-hero-label {
+            margin-top: 0.28rem;
+            color: #334155;
+            font-size: 1.08rem;
+            font-weight: 750;
+        }
+
+        .yield-hero-value-row {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 0.12rem;
+        }
+
+        .yield-hero-value {
+            color: #0f172a;
+            font-family: "Segoe UI", sans-serif;
+            font-size: clamp(2.8rem, 5vw, 4.7rem);
+            font-weight: 850;
+            letter-spacing: -0.045em;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .yield-hero-unit {
+            color: #475569;
+            font-size: 1.08rem;
+            font-weight: 700;
+        }
+
+        .yield-hero-badge {
+            display: inline-block;
+            margin-top: 0.72rem;
+            padding: 0.28rem 0.62rem;
+            border: 1px solid #c4b5fd;
+            border-radius: 999px;
+            background: #ede9fe;
+            color: #5b21b6;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.075em;
+            text-transform: uppercase;
         }
 
         .stButton > button {
