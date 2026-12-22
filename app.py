@@ -1766,16 +1766,16 @@ def main():
         .yield-hero-value {
             color: #0f172a;
             font-family: "Segoe UI", sans-serif;
-            font-size: clamp(2.8rem, 5vw, 4.7rem);
-            font-weight: 850;
-            letter-spacing: -0.045em;
+            font-size: clamp(2.15rem, 3.4vw, 3.35rem);
+            font-weight: 820;
+            letter-spacing: -0.035em;
             line-height: 1;
             font-variant-numeric: tabular-nums;
         }
 
         .yield-hero-unit {
             color: #475569;
-            font-size: 1.08rem;
+            font-size: 0.92rem;
             font-weight: 700;
         }
 
