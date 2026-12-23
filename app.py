@@ -1882,6 +1882,23 @@ def main():
             box-shadow: 0 10px 22px rgb(99 102 241 / 32%);
         }
 
+        .st-key-jo_parameters_download button {
+            background: linear-gradient(105deg, #c2410c 0%, #ea580c 55%, #f97316 100%) !important;
+            border: 1.5px solid #9a3412 !important;
+            border-radius: 0.68rem;
+            color: #ffffff !important;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgb(234 88 12 / 28%);
+        }
+
+        .st-key-jo_parameters_download button:hover {
+            background: linear-gradient(105deg, #9a3412 0%, #c2410c 55%, #ea580c 100%) !important;
+            border-color: #7c2d12 !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgb(234 88 12 / 38%);
+        }
+
         .st-key-comparison_plot_layout {
             width: fit-content;
             margin: 0.15rem 0 0.8rem;
@@ -3814,15 +3831,24 @@ def main():
                 "eta_percent": "Intrinsic quantum yield (%)",
                 "nH2O": "nH₂O",
             }
+            jo_parameters_table = pd.DataFrame(
+                {
+                    "Quantity": [result_names[name] for name in jo_results],
+                    "Value": [value for value in jo_results.values()],
+                }
+            )
             st.dataframe(
-                pd.DataFrame(
-                    {
-                        "Quantity": [result_names[name] for name in jo_results],
-                        "Value": [value for value in jo_results.values()],
-                    }
-                ),
+                jo_parameters_table,
                 hide_index=True,
                 use_container_width=True,
+            )
+            st.download_button(
+                "Save JO parameters table",
+                jo_parameters_table.to_csv(index=False).encode("utf-8"),
+                file_name="judd_ofelt_parameters.csv",
+                mime="text/csv",
+                use_container_width=True,
+                key="jo_parameters_download",
             )
 
     absorption_ions = {"Sm3+", "Er3+", "Nd3+", "Dy3+", "Tb3+"}
