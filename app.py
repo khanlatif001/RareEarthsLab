@@ -3844,7 +3844,7 @@ def main():
             )
             st.download_button(
                 "Save JO parameters table",
-                jo_parameters_table.to_csv(index=False).encode("utf-8"),
+                jo_parameters_table.to_csv(index=False).encode("utf-8-sig"),
                 file_name="judd_ofelt_parameters.csv",
                 mime="text/csv",
                 use_container_width=True,
