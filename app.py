@@ -2510,6 +2510,36 @@ def main():
             font-size: 1.85rem;
         }
 
+        .cie-coordinate-card {
+            margin: 0.25rem 0 0.65rem;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid #d8e2ea;
+            border-left: 0.28rem solid var(--cie-accent);
+            border-radius: 0.55rem;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgb(51 65 85 / 8%);
+            color: var(--cie-accent);
+            text-align: left;
+        }
+
+        .cie-coordinate-card .cie-coordinate-label {
+            display: block;
+            font-family: "Segoe UI", sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
+        .cie-coordinate-card .cie-coordinate-value {
+            display: block;
+            margin-top: 0.18rem;
+            font-family: "Segoe UI", sans-serif;
+            font-size: 1.05rem;
+            font-variant-numeric: tabular-nums;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
         [data-testid="stMain"] [data-testid="stImage"] {
             padding: 0.55rem;
             border: 1px solid #c6d7df;
@@ -3476,9 +3506,23 @@ def main():
             st.warning(f"Could not calculate CIE coordinates: {cie_error}")
         else:
             coordinate_columns = st.columns(3)
-            coordinate_columns[0].metric("CIE x", f"{cie_coordinates['cie_x']:.6f}")
-            coordinate_columns[1].metric("CIE y", f"{cie_coordinates['cie_y']:.6f}")
-            coordinate_columns[2].metric("CIE z", f"{cie_coordinates['cie_z']:.6f}")
+            cie_coordinate_cards = (
+                ("CIE x", cie_coordinates["cie_x"], "#1d4ed8"),
+                ("CIE y", cie_coordinates["cie_y"], "#15803d"),
+                ("CIE z", cie_coordinates["cie_z"], "#7e22ce"),
+            )
+            for column, (label, value, color) in zip(
+                coordinate_columns, cie_coordinate_cards
+            ):
+                column.markdown(
+                    f"""
+                    <div class="cie-coordinate-card" style="--cie-accent: {color};">
+                        <span class="cie-coordinate-label">{html.escape(label)}</span>
+                        <span class="cie-coordinate-value">{value:.6f}</span>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
             st.caption(
                 "Relative tristimulus values (XYZ): "
                 f"{cie_coordinates['tristimulus_X']:.6g}, "
