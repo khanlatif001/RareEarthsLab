@@ -2540,6 +2540,43 @@ def main():
             line-height: 1.25;
         }
 
+        .jo-summary-card {
+            margin: 0.25rem 0 0.65rem;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid #d8e2ea;
+            border-left: 0.28rem solid var(--jo-accent);
+            border-radius: 0.55rem;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgb(51 65 85 / 8%);
+            color: var(--jo-accent);
+            text-align: left;
+        }
+
+        .jo-summary-card .jo-summary-label,
+        .jo-summary-card .jo-summary-value,
+        .jo-summary-card .jo-summary-detail {
+            display: block;
+            font-family: "Segoe UI", sans-serif;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
+        .jo-summary-card .jo-summary-label {
+            font-size: 1rem;
+        }
+
+        .jo-summary-card .jo-summary-value {
+            margin-top: 0.18rem;
+            font-size: 1.05rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .jo-summary-card .jo-summary-detail {
+            margin-top: 0.14rem;
+            color: #64748b;
+            font-size: 0.78rem;
+        }
+
         [data-testid="stMain"] [data-testid="stImage"] {
             padding: 0.55rem;
             border: 1px solid #c6d7df;
@@ -3836,16 +3873,32 @@ def main():
             unsafe_allow_html=True,
         )
         result_columns = st.columns(4)
-        for column, label, scaled_key, raw_key in (
-            (result_columns[0], "Ω₂ × 10²⁰", "rho2", "Omega2"),
-            (result_columns[1], "Ω₄ × 10²⁰", "rho4", "Omega4"),
-            (result_columns[2], "Ω₆ × 10²⁰", "rho6", "Omega6"),
+        jo_summary_cards = (
+            ("Ω₂ × 10²⁰", "rho2", "Omega2", "#b45309"),
+            ("Ω₄ × 10²⁰", "rho4", "Omega4", "#0369a1"),
+            ("Ω₆ × 10²⁰", "rho6", "Omega6", "#7e22ce"),
+        )
+        for column, (label, scaled_key, raw_key, color) in zip(
+            result_columns[:3], jo_summary_cards
         ):
-            column.metric(label, f"{jo_results[scaled_key]:.10g}")
-            column.caption(f"Unscaled Ω = {jo_results[raw_key]:.10g}")
-        result_columns[3].metric(
-            "Intrinsic quantum yield (%)",
-            f"{jo_results['eta_percent']:.10g}%",
+            column.markdown(
+                f"""
+                <div class="jo-summary-card" style="--jo-accent: {color};">
+                    <span class="jo-summary-label">{html.escape(label)}</span>
+                    <span class="jo-summary-value">{jo_results[scaled_key]:.10g}</span>
+                    <span class="jo-summary-detail">Unscaled Ω = {jo_results[raw_key]:.10g}</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        result_columns[3].markdown(
+            f"""
+            <div class="jo-summary-card" style="--jo-accent: #be123c;">
+                <span class="jo-summary-label">Intrinsic quantum yield (%)</span>
+                <span class="jo-summary-value">{jo_results['eta_percent']:.10g}%</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
         with st.expander(
