@@ -2887,7 +2887,7 @@ def main():
         unsafe_allow_html=True,
     )
 
-    database_path = Path(__file__).resolve().with_name("carnall_energy_database.json")
+    database_path = Path(__file__).resolve().with_name("rareEarths_energyLevels_database.json")
     try:
         with database_path.open("r", encoding="utf-8") as database_file:
             database = json.load(database_file)
