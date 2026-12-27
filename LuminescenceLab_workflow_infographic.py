@@ -170,7 +170,7 @@ for x in [1.96, 4.99, 8.02, 11.05]:
 # Results/export
 box(ax, (0.55, 2.05), (11.90, 1.10), "5  Results and export data", [
     "Annotated spectra  •  Detected peaks table  •  Electronic transitions assignment  •  CIE chromaticity diagram   •  Judd–Ofelt parameters table", 
-    "XEOL light yield  •  JSON reports  •  Publication quality PNG figures",
+    "XEOL light yield  •  Publication quality PNG figures",
 ], "#007C91", fontsize=15.0, bullet_fontsize=12.0)
 
 # arrows to results
