@@ -52,7 +52,7 @@ def calculate(p: Inputs) -> dict[str, float]:
     rho4 = Omega4 * 1e20
     rho6 = Omega6 * 1e20
 
-    R02 = p.S5D0_7F0 / p.S5D0_7F2
+    R21 = p.S5D0_7F2 / p.S5D0_7F1
     Arad = A01 + A02 + A04
     Atotal = 1.0 / p.tau_s
     Anr = Atotal - Arad
@@ -75,7 +75,7 @@ def calculate(p: Inputs) -> dict[str, float]:
         "rho2": rho2,
         "rho4": rho4,
         "rho6": rho6,
-        "R02": R02,
+        "R21": R21,
         "Arad": Arad,
         "Atotal": Atotal,
         "Anr": Anr,

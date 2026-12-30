@@ -3921,7 +3921,7 @@ def main():
                 "rho2": "Ω₂ × 10²⁰",
                 "rho4": "Ω₄ × 10²⁰",
                 "rho6": "Ω₆ × 10²⁰",
-                "R02": "S(⁵D₀→⁷F₀) / S(⁵D₀→⁷F₂)",
+                "R21": "S(⁵D₀→⁷F₂) / S(⁵D₀→⁷F₁)",
                 "Arad": "Radiative transition probability (A_rad)",
                 "Atotal": "Total transition probability (A_total)",
                 "Anr": "Non-radiative transition probability (A_nr)",
