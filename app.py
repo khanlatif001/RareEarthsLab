@@ -1712,7 +1712,7 @@ def render_absolute_xeol_yield(
 
 
 def main():
-    st.set_page_config(page_title="LuminescenceLab: Rare Earth Spectral Analysis", layout="wide")
+    st.set_page_config(page_title="LuminescenceLab", layout="wide")
     st.markdown(
         """
         <style>
