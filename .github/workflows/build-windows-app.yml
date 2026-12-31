@@ -2,6 +2,12 @@ name: Build LuminescenceLab Windows App
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub Release tag for the installer
+        required: true
+        default: v1.0.0
+        type: string
 
 permissions:
   contents: write
@@ -25,3 +31,10 @@ jobs:
         with:
           name: LuminescenceLab-Windows
           path: desktop-app/dist/LuminescenceLab-Setup-*.exe
+      - name: Publish Windows installer to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: LuminescenceLab ${{ inputs.release_tag }}
+          generate_release_notes: true
+          files: desktop-app/dist/LuminescenceLab-Setup-*.exe

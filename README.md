@@ -187,6 +187,22 @@ standalone command-line analyzer.
 Open [LuminescenceLab on Streamlit](https://rareearthslab-jxhqdrpyr3mtukkjbdaugf.streamlit.app/)
 to analyze spectra in a browser without setting up a local Python environment.
 
+### Install LuminescenceLab on Windows
+
+Download the
+[LuminescenceLab Windows installer](https://github.com/khanlatif001/RareEarthsLab/releases/latest/download/LuminescenceLab-Setup-1.0.0.exe),
+run `LuminescenceLab-Setup-1.0.0.exe`, and follow the installer prompts.
+
+- The installer creates a **LuminescenceLab** desktop shortcut and Start menu
+  entry.
+- Windows may show a SmartScreen warning because the installer is currently
+  unsigned. Confirm that the publisher/file came from this
+  [LuminescenceLab release](https://github.com/khanlatif001/RareEarthsLab/releases/latest)
+  before continuing.
+- To update later, download and run the latest installer from the
+  [GitHub Releases page](https://github.com/khanlatif001/RareEarthsLab/releases).
+- The Windows installer does not require a separate Python environment.
+
 ### Basic workflow
 
 1. Upload one two-column TXT, CSV, or DAT spectrum for peak analysis, or upload
