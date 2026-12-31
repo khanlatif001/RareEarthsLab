@@ -1,4 +1,4 @@
-const CACHE_NAME = "luminescence-lab-pwa-v1";
+const CACHE_NAME = "luminescence-lab-pwa-v2";
 const SHELL_FILES = [
   "./",
   "./index.html",
