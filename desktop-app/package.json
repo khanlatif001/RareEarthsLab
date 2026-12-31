@@ -1,0 +1,39 @@
+{
+  "name": "luminescence-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LuminescenceLab - Rare Earth Spectral Analysis",
+  "main": "main.js",
+  "author": "LuminescenceLab",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "org.luminescence.lab",
+    "productName": "LuminescenceLab",
+    "artifactName": "LuminescenceLab-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LuminescenceLab"
+    }
+  }
+}

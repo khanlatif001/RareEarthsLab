@@ -1,0 +1,27 @@
+name: Build LuminescenceLab Windows App
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        working-directory: desktop-app
+        run: npm install
+      - name: Build Windows installer
+        working-directory: desktop-app
+        run: npm run dist
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: LuminescenceLab-Windows
+          path: desktop-app/dist/LuminescenceLab-Setup-*.exe
