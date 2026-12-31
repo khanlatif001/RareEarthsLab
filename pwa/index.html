@@ -13,23 +13,28 @@
       body {
         margin: 0;
         min-height: 100vh;
-        display: grid;
-        place-items: center;
         background: #f4fbfa;
-        color: #17324d;
-        font-family: system-ui, sans-serif;
+        overflow: hidden;
+      }
+
+      iframe {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        border: 0;
       }
     </style>
   </head>
   <body>
-    <main aria-live="polite">Opening LuminescenceLab...</main>
+    <iframe
+      title="LuminescenceLab"
+      src="https://rareearthslab-jxhqdrpyr3mtukkjbdaugf.streamlit.app/"
+      allow="clipboard-write"
+    ></iframe>
     <script>
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./service-worker.js");
       }
-      window.location.replace(
-        "https://rareearthslab-jxhqdrpyr3mtukkjbdaugf.streamlit.app/"
-      );
     </script>
   </body>
 </html>
