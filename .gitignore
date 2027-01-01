@@ -211,6 +211,10 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Electron desktop build dependencies and output
+desktop-app/node_modules/
+desktop-app/dist/
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
