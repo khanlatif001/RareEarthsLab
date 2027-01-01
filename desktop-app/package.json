@@ -7,7 +7,9 @@
   "author": "LuminescenceLab",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "electron-builder --win nsis",
+    "dist:online": "electron-builder --win nsis --config electron-builder.online.yml",
+    "dist:offline": "node scripts/verify-offline-runtime.js && electron-builder --win nsis --config electron-builder.offline.yml"
   },
   "devDependencies": {
     "electron": "^39.2.7",

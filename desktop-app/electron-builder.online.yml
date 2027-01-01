@@ -1,0 +1,17 @@
+appId: org.luminescence.lab
+productName: LuminescenceLab
+artifactName: LuminescenceLab-Setup-${version}.${ext}
+directories:
+  output: dist
+files:
+  - main.js
+  - icon.ico
+win:
+  target: nsis
+  icon: icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: LuminescenceLab

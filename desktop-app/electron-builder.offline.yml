@@ -1,0 +1,31 @@
+appId: org.luminescence.lab
+productName: LuminescenceLab
+artifactName: LuminescenceLab-Offline-Setup-${version}.${ext}
+directories:
+  output: dist
+files:
+  - main.js
+  - icon.ico
+extraResources:
+  - from: ..
+    to: luminescence-app
+    filter:
+      - app.py
+      - rareEarths_energyLevels_database.json
+      - assets/**
+      - cie_color/**
+      - Judd_Ofelt/**
+      - xeol_light_yield/**
+  - from: runtime
+    to: luminescence-runtime
+    filter:
+      - "**/*"
+win:
+  target: nsis
+  icon: icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: LuminescenceLab Offline
