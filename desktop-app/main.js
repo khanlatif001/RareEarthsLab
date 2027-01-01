@@ -6,12 +6,9 @@ const { spawn } = require("child_process");
 
 const REMOTE_APP_URL =
   "https://rareearthslab-jxhqdrpyr3mtukkjbdaugf.streamlit.app/";
-const OFFLINE_MODE =
-  process.env.LUMINESCENCE_MODE === "offline" ||
-  (app.isPackaged &&
-    fs.existsSync(
-      path.join(process.resourcesPath, "luminescence-runtime", "python.exe"),
-    ));
+const OFFLINE_MODE = fs.existsSync(
+  path.join(process.resourcesPath, "luminescence-runtime", "python.exe"),
+);
 
 let streamlitProcess = null;
 let streamlitPort = null;

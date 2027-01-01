@@ -1,4 +1,4 @@
-appId: org.luminescence.lab
+appId: org.luminescence.lab.offline
 productName: LuminescenceLab
 artifactName: LuminescenceLab-Offline-Setup-${version}.${ext}
 directories:

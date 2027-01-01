@@ -23,18 +23,30 @@ jobs:
       - name: Install dependencies
         working-directory: desktop-app
         run: npm install
-      - name: Build Windows installer
+      - name: Build online Windows installer
         working-directory: desktop-app
-        run: npm run dist
-      - name: Upload Windows installer
+        run: npm run dist:online
+      - name: Prepare offline Python runtime
+        shell: pwsh
+        run: |
+          conda create -p .offline-python python=3.11 pip -y
+          conda run -p .offline-python python -m pip install -r requirements.txt streamlit pyparsing
+          python -m pip install conda-pack
+          conda-pack -p .offline-python -o desktop-app/runtime.tar.gz --force
+          New-Item -ItemType Directory -Force desktop-app/runtime
+          tar -xf desktop-app/runtime.tar.gz -C desktop-app/runtime
+      - name: Build offline Windows installer
+        working-directory: desktop-app
+        run: npm run dist:offline
+      - name: Upload Windows installers
         uses: actions/upload-artifact@v4
         with:
           name: LuminescenceLab-Windows
-          path: desktop-app/dist/LuminescenceLab-Setup-*.exe
-      - name: Publish Windows installer to GitHub Releases
+          path: desktop-app/dist/LuminescenceLab*-Setup-*.exe
+      - name: Publish Windows installers to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.release_tag }}
           name: LuminescenceLab ${{ inputs.release_tag }}
           generate_release_notes: true
-          files: desktop-app/dist/LuminescenceLab-Setup-*.exe
+          files: desktop-app/dist/LuminescenceLab*-Setup-*.exe

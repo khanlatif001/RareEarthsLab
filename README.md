@@ -189,9 +189,16 @@ to analyze spectra in a browser without setting up a local Python environment.
 
 ### Install LuminescenceLab on Windows
 
-Download the
-[LuminescenceLab Windows installer](https://github.com/khanlatif001/RareEarthsLab/releases/latest/download/LuminescenceLab-Setup-1.0.0.exe),
-run `LuminescenceLab-Setup-1.0.0.exe`, and follow the installer prompts.
+Choose one of two clearly labeled Windows downloads from the
+[LuminescenceLab releases page](https://github.com/khanlatif001/RareEarthsLab/releases/latest):
+
+- **LuminescenceLab-Setup-1.0.0.exe** — smaller online installer. It requires
+  internet access to load the hosted application.
+- **LuminescenceLab-Offline-Setup-1.0.0.exe** — larger offline installer. It
+  includes the Python runtime and scientific dependencies and is intended for
+  computers without internet access.
+
+Run the selected installer and follow the prompts.
 
 - The installer creates a **LuminescenceLab** desktop shortcut and Start menu
   entry.
@@ -201,7 +208,9 @@ run `LuminescenceLab-Setup-1.0.0.exe`, and follow the installer prompts.
   before continuing.
 - To update later, download and run the latest installer from the
   [GitHub Releases page](https://github.com/khanlatif001/RareEarthsLab/releases).
-- The Windows installer does not require a separate Python environment.
+- Neither Windows installer requires a separate Python environment.
+- External citation/reference links may still require internet access when
+  opened from the offline application.
 
 ### Basic workflow
 
