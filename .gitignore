@@ -214,6 +214,9 @@ tempCodeRunnerFile.py
 # Electron desktop build dependencies and output
 desktop-app/node_modules/
 desktop-app/dist/
+desktop-app/runtime/
+desktop-app/runtime.tar.gz
+.offline-python/
 
 # Marimo
 marimo/_static/
