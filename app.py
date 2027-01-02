@@ -2881,7 +2881,7 @@ def main():
         """
         <section class="luminescence-hero">
           <h1>LuminescenceLab: Rare Earth Spectral Analysis</h1>
-          <p>Detect emission peaks and compare their transition energies with the available Carnall energy-level database.</p>
+          <p>Detect emission peaks and compare their electronic transition energies with the available rare earth energy levels database.</p>
         </section>
         """,
         unsafe_allow_html=True,
